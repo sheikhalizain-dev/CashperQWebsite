@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CashperQ</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="CashperQ by TPS: the loyalty and rewards platform for any business. Seven reward engines, no-code rules, Open APIs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: alternating full-width bands (navy brand bands for product, light bands for argument), one 1180px column inside each. */
+:root {
+  --navy-900: #040E2C;
+  --navy-800: #061235;
+  --navy-700: #0B1F52;
+  --navy-600: #10306E;
+  --blue: #0A358C;
+  --cyan: #00B0F0;
+  --cyan-soft: #7FD8F7;
+  --amber: #FFB340;
+  --paper: #F4F7FC;
+  --paper-2: #E9EFF8;
+  --ink: #0E1A3A;
+  --ink-2: #44506A;
+  --on-navy: #E8EEF9;
+  --on-navy-2: #A9B7D6;
+  --line-light: #D9E1EE;
+  --line-navy: #22305A;
+  --good: #1F9D57;
+  --bad: #D9480F;
+  --mid: #B7791F;
+  --font-display: "Poppins", "Segoe UI", Arial, sans-serif;
+  --font-body: "Inter", "Segoe UI", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, monospace;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.6 var(--font-body); -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+p { margin: 0; }
+.wrap { width: 100%; max-width: 1180px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.band { padding-block: 96px; }
+.band.navy { background: var(--navy-800); color: var(--on-navy); }
+.band.paper2 { background: var(--paper-2); }
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; font: 600 12px/1 var(--font-body); letter-spacing: 0.24em; text-transform: uppercase; color: var(--blue); }
+.eyebrow::before { content: ""; width: 26px; height: 2px; background: currentColor; }
+.navy .eyebrow, .hero .eyebrow, .demo .eyebrow { color: var(--cyan); }
+.sec-head { display: grid; gap: 14px; max-width: 720px; margin-bottom: 48px; }
+.sec-head h2 { font-size: clamp(28px, 4vw, 42px); line-height: 1.12; font-weight: 700; color: var(--navy-800); }
+.navy .sec-head h2 { color: #FFFFFF; }
+.sec-head p { font-size: 17px; color: var(--ink-2); max-width: 62ch; }
+.navy .sec-head p { color: var(--on-navy-2); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 50px; padding: 0 24px; border-radius: 12px; font: 600 15px/1 var(--font-body); text-decoration: none; transition: transform .15s, background .15s; border: 0; cursor: pointer; }
+.btn:focus-visible, a:focus-visible, button:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+.btn-primary { background: var(--cyan); color: var(--navy-900); }
+.btn-primary:hover { background: #33C4F5; transform: translateY(-1px); }
+.btn-ghost { background: transparent; color: #FFFFFF; border: 1.5px solid #3A5490; }
+.btn-ghost:hover { border-color: var(--cyan); }
+
+/* Nav */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--navy-900); }
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: rgba(4, 14, 44, 0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line-navy); }
+.nav .wrap { display: flex; align-items: center; gap: 24px; height: 72px; }
+.brand { display: flex; align-items: center; gap: 14px; text-decoration: none; color: #FFFFFF; }
+.brand img { width: 72px; height: auto; }
+.brand .bar { width: 1px; height: 24px; background: #3A4A78; }
+.brand b { font: 700 20px/1 var(--font-display); letter-spacing: 0.01em; }
+.brand b span { color: var(--cyan); }
+.nav-links { display: flex; gap: 26px; margin-left: auto; }
+.nav-links a { color: var(--on-navy-2); text-decoration: none; font-size: 14px; font-weight: 500; }
+.nav-links a:hover { color: #FFFFFF; }
+.nav .btn { height: 42px; padding: 0 18px; font-size: 14px; }
+@media (max-width: 900px) { .nav-links { display: none; } .nav .btn { margin-left: auto; } }
+@media (max-width: 520px) {
+  .nav .wrap { gap: 12px; height: 64px; }
+  .brand { gap: 10px; } .brand img { width: 54px; } .brand b { font-size: 17px; }
+  .nav .btn { height: 38px; padding: 0 14px; font-size: 13px; }
+}
+
+/* Hero */
+.hero { background: radial-gradient(900px 600px at 78% 40%, #0E3A8C 0%, var(--navy-800) 58%, var(--navy-900) 100%); color: var(--on-navy); padding-block: 72px 88px; overflow: hidden; }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 48px; align-items: center; }
+.hero h1 { font-size: clamp(38px, 5.6vw, 62px); line-height: 1.04; font-weight: 700; color: #FFFFFF; margin-top: 20px; }
+.hero h1 span { color: var(--cyan); display: block; }
+.hero .lead { font-size: 18px; color: var(--on-navy-2); margin-top: 22px; max-width: 54ch; }
+.hero .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.hero .trust { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 34px; font-size: 13.5px; color: var(--on-navy-2); }
+.hero .trust span { display: inline-flex; align-items: center; gap: 8px; }
+.hero .trust span::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); }
+.devices { position: relative; aspect-ratio: 1.38; max-width: 100%; animation: rise .9s cubic-bezier(.2,.7,.2,1) both .1s; }
+@keyframes rise { from { transform: translateY(24px); } }
+.laptop { position: absolute; left: 0; top: 4%; width: 88%; }
+.laptop .lid { background: #0B0D12; border: 1.5px solid #2A2E38; border-radius: 16px 16px 5px 5px; padding: 2.2% 2.2% 2.6%; box-shadow: 0 30px 80px rgba(0,0,0,0.55); }
+.laptop .lid img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: left top; border-radius: 4px; }
+.laptop .base { width: 112%; margin-left: -6%; height: 16px; border-radius: 2px 2px 14px 14px; background: linear-gradient(180deg, #CDD3DE, #7E8698); }
+.iphone { position: absolute; right: 0; bottom: 0; width: 27%; filter: drop-shadow(0 24px 40px rgba(0,0,0,0.55)); }
+.chip-float { position: absolute; background: #FFFFFF; color: var(--ink); border-radius: 14px; padding: 10px 14px; display: flex; align-items: center; gap: 10px; box-shadow: 0 16px 36px rgba(0,0,0,0.35); font-size: 13px; line-height: 1.3; }
+.chip-float b { display: block; font-size: 14px; }
+.chip-float small { color: var(--ink-2); }
+.chip-float .dot { width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex: none; }
+.chip-earn { left: -4%; bottom: 8%; }
+.chip-earn .dot { background: #DFF4E8; color: var(--good); }
+@media (max-width: 960px) { .hero .wrap { grid-template-columns: minmax(0, 1fr); } .devices { margin-top: 12px; } }
+@media (max-width: 520px) { .chip-float { display: none; } }
+
+/* Motion: everything is visible at rest; these only add movement */
+.hero .reveal-load { animation: fadeUp .7s cubic-bezier(.2,.7,.2,1) both; }
+.hero .reveal-load:nth-child(2) { animation-delay: .08s; } .hero .reveal-load:nth-child(3) { animation-delay: .16s; }
+.hero .reveal-load:nth-child(4) { animation-delay: .24s; } .hero .reveal-load:nth-child(5) { animation-delay: .32s; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } }
+.iphone { animation: floatY 6s ease-in-out infinite alternate; }
+.chip-float { animation: pop .6s cubic-bezier(.2,1.4,.4,1) .7s both, floatY 5s ease-in-out 1.3s infinite alternate; }
+@keyframes floatY { from { transform: translateY(0); } to { transform: translateY(-10px); } }
+@keyframes pop { from { opacity: 0; transform: scale(.85); } }
+.btn-primary.pulse { box-shadow: 0 0 0 0 rgba(0,176,240,.55); animation: pulse 2.6s ease-out 1.2s infinite; }
+@keyframes pulse { 70% { box-shadow: 0 0 0 14px rgba(0,176,240,0); } 100% { box-shadow: 0 0 0 0 rgba(0,176,240,0); } }
+[data-reveal].in { animation: lift .7s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes lift { from { transform: translateY(26px); } }
+.engine, .who-card, .steps li { transition: transform .2s, box-shadow .2s, border-color .2s; }
+@media (hover: hover) {
+  .engine:hover, .steps li:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(10,53,140,.12); border-color: #B9CDEA; }
+  .who-card:hover { transform: translateY(-4px); border-color: #2E64B8; }
+  .engine:hover .ic { background: var(--cyan); color: var(--navy-900); }
+}
+
+/* Stats */
+.stats { background: var(--navy-900); color: var(--on-navy); border-top: 1px solid var(--line-navy); }
+.stats .wrap { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.stat { padding: 30px 24px; border-left: 1px solid var(--line-navy); }
+.stat:first-child { border-left: 0; padding-left: 0; }
+.stat b { display: block; white-space: nowrap; font: 700 34px/1 var(--font-display); color: var(--cyan); font-variant-numeric: tabular-nums; }
+.stat span { display: block; margin-top: 8px; font-size: 14px; color: var(--on-navy-2); }
+@media (max-width: 760px) { .stat { padding: 22px 14px; } .stat b { font-size: 27px; } .stats .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); } .stat:nth-child(3) { border-left: 0; padding-left: 0; } .stat { border-top: 1px solid var(--line-navy); } .stat:nth-child(-n+2) { border-top: 0; } }
+
+/* Problem */
+.problem { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: end; }
+.big-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.big-stat { border-top: 4px solid var(--blue); padding-top: 18px; }
+.big-stat b { display: block; font: 700 clamp(48px, 7vw, 72px)/1 var(--font-display); color: var(--blue); letter-spacing: -0.02em; }
+.big-stat span { display: block; margin-top: 10px; color: var(--ink-2); font-size: 15px; }
+@media (max-width: 860px) { .problem { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+
+/* Engines */
+.engines { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.engine { background: #FFFFFF; border: 1px solid var(--line-light); border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 10px; }
+.engine .ic { width: 44px; height: 44px; border-radius: 12px; background: #EAF3FE; display: flex; align-items: center; justify-content: center; color: var(--blue); }
+.engine h3 { font-size: 17px; font-weight: 600; color: var(--navy-800); }
+.engine p { font-size: 14.5px; color: var(--ink-2); line-height: 1.5; }
+.engine.combine { background: var(--navy-800); border-color: var(--navy-800); color: var(--on-navy); }
+.engine.combine .ic { background: var(--cyan); color: var(--navy-900); }
+.engine.combine h3 { color: #FFFFFF; }
+.engine.combine p { color: var(--on-navy-2); }
+@media (max-width: 960px) { .engines { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .engines { gap: 10px; } .engine { padding: 16px 14px; gap: 8px; } .engine .ic { width: 38px; height: 38px; } .engine h3 { font-size: 15px; } .engine p { font-size: 13px; } }
+
+/* Split sections */
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: center; }
+.split.flip > :first-child { order: 2; }
+@media (max-width: 900px) { .split { grid-template-columns: minmax(0, 1fr); gap: 40px; } .split.flip > :first-child { order: 0; } }
+.feature-list { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 18px; }
+.feature-list li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; align-items: start; }
+.feature-list .ic { width: 40px; height: 40px; border-radius: 11px; display: flex; align-items: center; justify-content: center; background: var(--navy-600); color: var(--cyan); }
+.feature-list b { display: block; font: 600 16px/1.35 var(--font-display); color: #FFFFFF; }
+.feature-list span { font-size: 14.5px; color: var(--on-navy-2); }
+.light-list .ic { background: #EAF3FE; color: var(--blue); }
+.light-list b { color: var(--navy-800); }
+.light-list span { color: var(--ink-2); }
+.phones { display: flex; justify-content: center; align-items: flex-end; gap: 28px; }
+.phones img { width: min(220px, 42%); filter: drop-shadow(0 24px 40px rgba(0,0,0,0.5)); }
+.phones img:last-child { margin-bottom: 40px; }
+
+/* API card */
+.api { min-width: 0; background: var(--navy-900); border: 1px solid var(--line-navy); border-radius: 16px; overflow: hidden; box-shadow: 0 24px 60px rgba(4,14,44,0.25); }
+.api-head { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--line-navy); font: 500 13px/1 var(--font-mono); color: var(--on-navy-2); }
+.api-head .verb { background: var(--cyan); color: var(--navy-900); border-radius: 6px; padding: 4px 8px; font-weight: 600; }
+.api-head .ms { margin-left: auto; color: #3FD486; }
+.api pre { margin: 0; padding: 18px 20px; overflow-x: auto; font: 400 13px/1.65 var(--font-mono); color: #DCE6F8; }
+.api .k { color: var(--cyan-soft); } .api .s { color: #FFD08A; } .api .n { color: #9EF0B9; } .api .c { color: #6F84B0; }
+.dash-frame { margin-top: 18px; border-radius: 14px; overflow: hidden; border: 6px solid #0B0D12; box-shadow: 0 24px 60px rgba(4,14,44,0.3); }
+.dash-frame img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: left top; }
+.tech { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.tech span { font-size: 13px; padding: 6px 12px; border-radius: 20px; background: #FFFFFF; border: 1px solid var(--line-light); color: var(--ink-2); }
+
+/* Comparison */
+.table-wrap { overflow-x: auto; border-radius: 16px; border: 1px solid var(--line-light); background: #FFFFFF; }
+table { width: 100%; border-collapse: collapse; min-width: 720px; font-size: 15px; }
+th, td { text-align: left; padding: 16px 20px; border-bottom: 1px solid var(--line-light); vertical-align: top; }
+thead th { font: 600 12px/1.2 var(--font-body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-2); background: #F7F9FD; }
+tbody th { font-weight: 600; color: var(--navy-800); width: 20%; }
+tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+td.us, th.us { background: #EEF5FF; }
+thead th.us { color: var(--blue); }
+@media (max-width: 640px) {
+  .table-wrap { border: 0; background: transparent; overflow: visible; }
+  table, tbody, tr, th, td { display: block; min-width: 0; width: auto; }
+  table { min-width: 0; }
+  thead { display: none; }
+  tbody { display: grid; gap: 12px; }
+  tbody tr { background: #FFFFFF; border: 1px solid var(--line-light); border-radius: 14px; overflow: hidden; }
+  tbody th { width: auto; padding: 14px 16px 6px; border: 0; font-size: 16px; }
+  tbody td { padding: 6px 16px; border: 0; font-size: 14.5px; }
+  tbody td::before { content: attr(data-label); display: block; font: 600 11px/1.4 var(--font-body); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 2px; }
+  tbody td.us { margin-top: 6px; padding-block: 12px 14px; }
+  tbody tr:last-child th, tbody tr:last-child td { border: 0; }
+}
+.mark { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; font-size: 12px; font-weight: 700; margin-right: 8px; vertical-align: -3px; }
+.mark.y { background: #DFF4E8; color: var(--good); } .mark.n { background: #FDE7DD; color: var(--bad); } .mark.m { background: #FFF1D6; color: var(--mid); }
+
+/* Who */
+.who { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.who-card { border: 1px solid var(--line-navy); background: var(--navy-700); border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 8px; }
+.who-card .tag { font: 600 12px/1 var(--font-body); letter-spacing: 0.18em; text-transform: uppercase; }
+.who-card h3 { font-size: 18px; color: #FFFFFF; font-weight: 600; }
+.who-card p { font-size: 14.5px; color: var(--on-navy-2); }
+@media (max-width: 960px) { .who { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .who { grid-template-columns: 1fr; } }
+
+/* Results */
+.results { display: grid; grid-template-columns: minmax(0, 1.2fr) repeat(2, minmax(0, 1fr)); gap: 32px; align-items: end; }
+.results .r b { display: block; font: 700 clamp(52px, 7vw, 76px)/1 var(--font-display); color: var(--blue); }
+.results .r span { display: block; margin-top: 8px; color: var(--ink-2); }
+.results .note { font-size: 13px; color: var(--ink-2); margin-top: 18px; }
+@media (max-width: 860px) { .results { grid-template-columns: repeat(2, minmax(0, 1fr)); } .results > :first-child { grid-column: 1 / -1; } }
+
+/* Steps */
+.steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; counter-reset: s; }
+.steps li { background: #FFFFFF; border: 1px solid var(--line-light); border-radius: 16px; padding: 20px; counter-increment: s; }
+.steps li::before { content: "0" counter(s); display: block; font: 600 13px/1 var(--font-mono); color: var(--cyan); background: var(--navy-800); width: fit-content; padding: 6px 8px; border-radius: 7px; margin-bottom: 14px; }
+.steps b { display: block; font: 600 16px/1.3 var(--font-display); color: var(--navy-800); }
+.steps span { display: block; margin-top: 6px; font-size: 14px; color: var(--ink-2); }
+@media (max-width: 960px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .steps { grid-template-columns: 1fr; } }
+
+/* Demo CTA */
+.demo { background: radial-gradient(800px 500px at 20% 0%, #0E3A8C 0%, var(--navy-800) 60%); color: var(--on-navy); }
+.demo-card { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 40px; align-items: center; border: 1px solid #1E5FA8; border-radius: 22px; padding: 44px; background: rgba(11, 34, 96, 0.55); }
+.demo-card h2 { font-size: clamp(28px, 4vw, 40px); line-height: 1.12; color: #FFFFFF; }
+.demo-card p { color: var(--on-navy-2); margin-top: 14px; font-size: 17px; max-width: 52ch; }
+.contact { display: grid; gap: 14px; justify-items: start; }
+.contact .row { display: flex; align-items: center; gap: 16px; }
+.contact .qr { width: 108px; height: 108px; padding: 8px; border-radius: 12px; border: 1px solid #2E4A86; background: var(--navy-900); }
+.contact .addr { font: 500 15px/1.5 var(--font-body); color: #FFFFFF; min-width: 0; overflow-wrap: anywhere; }
+.contact .row { flex-wrap: wrap; }
+.contact .addr small { display: block; color: var(--on-navy-2); font-size: 13px; }
+.copy { background: transparent; color: var(--cyan); border: 1px solid #2E4A86; border-radius: 9px; height: 36px; padding: 0 12px; font: 500 13px/1 var(--font-body); cursor: pointer; }
+.copy:hover { border-color: var(--cyan); }
+@media (max-width: 860px) { .demo-card { grid-template-columns: minmax(0, 1fr); padding: 26px 22px; } }
+
+footer { background: var(--navy-900); color: var(--on-navy-2); font-size: 13.5px; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; padding-block: 28px; }
+footer .brand img { width: 60px; }
+footer .right { margin-left: auto; }
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="CashperQ by TPS, back to top"><img src="img/tps-logo.png" alt="TPS"><span class="bar"></span><b>Cashper<span>Q</span></b></a>
+    <div class="nav-links">
+      <a href="#platform">Platform</a>
+      <a href="#customers">Customer app</a>
+      <a href="#business">For your team</a>
+      <a href="#compare">Compare</a>
+      <a href="#how">How it works</a>
+    </div>
+    <a class="btn btn-primary" href="#demo">Schedule a demo</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow reveal-load">Loyalty &amp; rewards platform</span>
+      <h1 class="reveal-load">Reward every transaction. <span>Launch in weeks, not months.</span></h1>
+      <p class="lead reveal-load">CashperQ gives any business seven reward engines in one platform. Your team sets the rules without code, and Open APIs connect it to the systems you already run, from POS and e-commerce to apps and CRM.</p>
+      <div class="ctas reveal-load">
+        <a class="btn btn-primary pulse" href="#demo">Schedule a demo</a>
+        <a class="btn btn-ghost" href="#platform">See the platform</a>
+      </div>
+      <div class="trust reveal-load"><span>Built by TPS, a technology partner since 1996</span><span>On-premise or private cloud</span><span>PostgreSQL or Oracle</span></div>
+    </div>
+    <div class="devices" role="img" aria-label="CashperQ back-office dashboard on a laptop next to the customer app on an iPhone">
+      <div class="laptop">
+        <div class="lid"><img src="img/dashboard.jpg" alt=""></div>
+        <div class="base"></div>
+      </div>
+      <img class="iphone" src="img/iphone-home.png" alt="">
+      <div class="chip-float chip-earn"><span class="dot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span><b>+25 points earned</b><small>Purchase · AED 2,500</small></span></div>
+    </div>
+  </div>
+</header>
+
+<section class="stats" aria-label="CashperQ at a glance">
+  <div class="wrap">
+    <div class="stat"><b data-count="7">7</b><span>reward engines, combined in one transaction</span></div>
+    <div class="stat"><b data-count="50" data-prefix="~" data-suffix=" ms">~50 ms</b><span>to process an earn request</span></div>
+    <div class="stat"><b data-count="24">24</b><span>ready-made reports for your team</span></div>
+    <div class="stat"><b>1 ledger</b><span>immutable, fully audited</span></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="why-h">
+  <div class="wrap problem">
+    <div class="sec-head" style="margin-bottom: 0;">
+      <span class="eyebrow">Why loyalty, why now</span>
+      <h2 id="why-h">Customers don’t complain. They just leave.</h2>
+      <p>Marketplaces, super apps and cashback platforms compete for the same customers. Classic loyalty gives a point per currency unit and little else, and every new offer waits in a change-request queue.</p>
+    </div>
+    <div data-reveal class="big-stats">
+      <div class="big-stat"><b>5–25×</b><span>more expensive to win a new customer than to keep one</span></div>
+      <div class="big-stat"><b>70%</b><span>of digital customers churn within 90 days without engagement</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band paper2" id="platform" aria-labelledby="eng-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">The platform</span>
+      <h2 id="eng-h">Seven reward engines. One platform.</h2>
+      <p>Each engine is configured in the rules engine and can run alongside the others, so one transaction can earn points, move a tier, trigger a campaign and pay cashback, all reconciled in one ledger.</p>
+    </div>
+    <div data-reveal class="engines">
+      <article class="engine"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/></svg></span><h3>Points</h3><p>Earn on purchases, payments and visits, with rates by channel, amount and segment.</p></article>
+      <article class="engine"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg></span><h3>Tiers</h3><p>Silver to Diamond, with automatic upgrades, downgrades and tier multipliers.</p></article>
+      <article class="engine"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.5"/></svg></span><h3>Category incentives</h3><p>Boost groceries, fuel or travel partners with category multipliers.</p></article>
+      <article class="engine"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h3l6 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M17 8a5 5 0 0 1 0 8"/></svg></span><h3>Campaigns</h3><p>Time-boxed offers with stacking rules and caps, live in minutes.</p></article>
+      <article class="engine"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M19 8v6M16 11h6"/></svg></span><h3>Referrals</h3><p>Reward customers who bring new customers, for both sides.</p></article>
+      <article class="engine"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></span><h3>Cashback</h3><p>Its own rules engine, posting instant value back to the customer.</p></article>
+      <article class="engine"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M6 3h12v7a6 6 0 0 1-12 0zM12 16v4M8 21h8"/></svg></span><h3>Gamification</h3><p>Daily spins, challenges, badges and leaderboards that bring customers back.</p></article>
+      <article class="engine combine"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><h3>Combine them all</h3><p>Every engine in one transaction, reconciled in one immutable ledger.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band navy" id="customers" aria-labelledby="cust-h">
+  <div class="wrap split">
+    <div>
+      <div class="sec-head" style="margin-bottom: 0;">
+        <span class="eyebrow">For your customers</span>
+        <h2 id="cust-h">Rewards they see, use and come back for</h2>
+        <p>CashperQ runs behind your mobile app, website, stores and partner channels through the same APIs.</p>
+      </div>
+      <ul class="feature-list">
+        <li><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg></span><div><b>Points in real time</b><span>Credited the moment a purchase or payment is made.</span></div></li>
+        <li><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span><div><b>Pay with points</b><span>One toggle at checkout turns points into an instant discount.</span></div></li>
+        <li><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4z"/></svg></span><div><b>Vouchers on the spot</b><span>Restaurant, fuel, shopping and top-up vouchers with a scannable code.</span></div></li>
+        <li><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg></span><div><b>Tiers and challenges</b><span>Visible progress to the next tier and weekly goals with bonus points.</span></div></li>
+      </ul>
+    </div>
+    <div data-reveal class="phones" role="img" aria-label="Customer app on iPhone: points balance with Gold tier progress, and checkout paying AED 80 after a 200-point discount">
+      <img src="img/iphone-home.png" alt="">
+      <img src="img/iphone-pay.png" alt="">
+    </div>
+  </div>
+</section>
+
+<section class="band" id="business" aria-labelledby="bank-h">
+  <div class="wrap split flip">
+    <div>
+      <div class="sec-head" style="margin-bottom: 0;">
+        <span class="eyebrow">For your team</span>
+        <h2 id="bank-h">Enterprise-grade. Run by business teams.</h2>
+        <p>Marketing and loyalty teams launch offers, tiers and campaigns in the portal. Your POS, e-commerce, apps and CRM call one versioned REST API to earn, redeem, pay cashback and use vouchers.</p>
+      </div>
+      <ul class="feature-list light-list">
+        <li><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></span><div><b>No-code rules engine</b><span>Fixed and dynamic rules, stacking and caps, without a release.</span></div></li>
+        <li><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg></span><div><b>Live dashboards and 24 reports</b><span>Points, redemptions, cashback and liability, with live monitoring.</span></div></li>
+        <li><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/></svg></span><div><b>Casper, the AI assistant</b><span>Answers questions, finds screens and prepares reports in the portal.</span></div></li>
+      </ul>
+      <div class="tech"><span>.NET 8 microservices</span><span>Multi-tenant, schema per tenant</span><span>OAuth 2.0</span><span>PostgreSQL 16+ or Oracle 19c</span><span>On-premise or private cloud</span></div>
+    </div>
+    <div>
+      <div data-reveal class="api" aria-label="Example earn request to the CashperQ API">
+        <div class="api-head"><span class="verb">POST</span>/loyalty/v1/earn<span class="ms">~50 ms</span></div>
+<pre><span class="c">// request</span>
+{
+  <span class="k">"customerId"</span>: <span class="s">"C0001"</span>,
+  <span class="k">"txnCategoryId"</span>: <span class="s">"GROCERIES"</span>,
+  <span class="k">"amount"</span>: <span class="n">2500.00</span>,
+  <span class="k">"currency"</span>: <span class="s">"AED"</span>,
+  <span class="k">"sourceChannel"</span>: <span class="s">"POS"</span>
+}
+<span class="c">// response</span>
+{ <span class="k">"responseCode"</span>: <span class="s">"000"</span>, <span class="k">"earnPoints"</span>: <span class="n">25</span> }</pre>
+      </div>
+      <div class="dash-frame"><img src="img/dashboard.jpg" alt="CashperQ back-office dashboard showing points earned, points redeemed, redemption rate and transactions"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band paper2" id="compare" aria-labelledby="cmp-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Compare</span>
+      <h2 id="cmp-h">Legacy loyalty, points-only tools and CashperQ</h2>
+    </div>
+    <div data-reveal class="table-wrap">
+      <table>
+        <thead><tr><th scope="col"><span class="visually-hidden"></span></th><th scope="col">Legacy loyalty</th><th scope="col">Points-only tools</th><th scope="col" class="us">CashperQ</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Reward logic</th><td data-label="Legacy loyalty"><span class="mark n" aria-label="No">✕</span>Points per spend only</td><td data-label="Points-only tools"><span class="mark m" aria-label="Partly">~</span>Points and basic tiers</td><td data-label="CashperQ" class="us"><span class="mark y" aria-label="Yes">✓</span>Seven engines, combined</td></tr>
+          <tr><th scope="row">Changing rules</th><td data-label="Legacy loyalty"><span class="mark n" aria-label="No">✕</span>Vendor change request</td><td data-label="Points-only tools"><span class="mark m" aria-label="Partly">~</span>Within its templates</td><td data-label="CashperQ" class="us"><span class="mark y" aria-label="Yes">✓</span>No-code, live in minutes</td></tr>
+          <tr><th scope="row">Integration</th><td data-label="Legacy loyalty"><span class="mark n" aria-label="No">✕</span>Custom interfaces</td><td data-label="Points-only tools"><span class="mark m" aria-label="Partly">~</span>Files or one channel</td><td data-label="CashperQ" class="us"><span class="mark y" aria-label="Yes">✓</span>Open REST APIs and bulk import</td></tr>
+          <tr><th scope="row">Insight</th><td data-label="Legacy loyalty"><span class="mark n" aria-label="No">✕</span>Static reports</td><td data-label="Points-only tools"><span class="mark m" aria-label="Partly">~</span>Basic dashboards</td><td data-label="CashperQ" class="us"><span class="mark y" aria-label="Yes">✓</span>Live dashboards, 24 reports, AI assistant</td></tr>
+          <tr><th scope="row">Deployment</th><td data-label="Legacy loyalty"><span class="mark m" aria-label="Partly">~</span>On-premise monolith</td><td data-label="Points-only tools"><span class="mark n" aria-label="No">✕</span>Vendor cloud only</td><td data-label="CashperQ" class="us"><span class="mark y" aria-label="Yes">✓</span>On-premise or private cloud</td></tr>
+          <tr><th scope="row">Audit and control</th><td data-label="Legacy loyalty"><span class="mark n" aria-label="No">✕</span>Limited trail</td><td data-label="Points-only tools"><span class="mark m" aria-label="Partly">~</span>Data held by the vendor</td><td data-label="CashperQ" class="us"><span class="mark y" aria-label="Yes">✓</span>Immutable ledger, every request audited</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band navy" aria-labelledby="who-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Who it’s for</span>
+      <h2 id="who-h">One engine for every loyalty programme</h2>
+    </div>
+    <div data-reveal class="who">
+      <article class="who-card"><span class="tag" style="color: #8FE3A8;">Retail &amp; e-commerce</span><h3>Visit to repeat</h3><p>Category boosts, vouchers and cashback that bring shoppers back.</p></article>
+      <article class="who-card"><span class="tag" style="color: #FF9A62;">Telecom</span><h3>Top-up to reward</h3><p>Recharges, bundles and referrals turned into points and offers.</p></article>
+      <article class="who-card"><span class="tag" style="color: #FFC23D;">Travel &amp; hospitality</span><h3>Booking to loyalty</h3><p>Stays, flights and dining that earn towards tier benefits.</p></article>
+      <article class="who-card"><span class="tag" style="color: var(--cyan-soft);">Financial services</span><h3>Spend to reward</h3><p>Cards, payments and wallets with tiers, cashback and daily spins.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="res-h">
+  <div class="wrap results" data-reveal>
+    <div class="sec-head" style="margin-bottom: 0;">
+      <span class="eyebrow">The result</span>
+      <h2 id="res-h">Loyalty that pays for itself</h2>
+      <p class="note">Average results reported by TPS clients.</p>
+    </div>
+    <div class="r"><b>+35%</b><span>repeat purchase rate</span></div>
+    <div class="r"><b>+28%</b><span>customer lifetime value in the first 12 months</span></div>
+  </div>
+</section>
+
+<section class="band paper2" id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">How it works</span>
+      <h2 id="how-h">From first workshop to a live programme</h2>
+      <p>A standard delivery with SIT and UAT, run in Waterfall or Agile to suit your team.</p>
+    </div>
+    <ol data-reveal class="steps">
+      <li><b>Scope</b><span>Agree goals, rewards and channels in a workshop.</span></li>
+      <li><b>Configure</b><span>Set up tiers, rules, campaigns and rewards.</span></li>
+      <li><b>Integrate</b><span>Connect POS, e-commerce, apps and CRM through the APIs.</span></li>
+      <li><b>Test</b><span>System integration testing and UAT sign-off.</span></li>
+      <li><b>Launch</b><span>Go live, then keep improving with your own team.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band demo" id="demo" aria-labelledby="demo-h">
+  <div class="wrap">
+    <div data-reveal class="demo-card">
+      <div>
+        <span class="eyebrow">Let’s talk</span>
+        <h2 id="demo-h" style="margin-top: 14px;">See CashperQ with your own products.</h2>
+        <p>A personalised demo of the portal and customer journeys with your rewards, your rules and your channels, and how CashperQ connects to your systems.</p>
+      </div>
+      <div class="contact">
+        <div class="row">
+          <img class="qr" src="img/qr.png" alt="QR code to contact TPS">
+          <div class="addr"><span id="email">marketing@tpsworldwide.com</span><small>www.tpsworldwide.com</small></div>
+        </div>
+        <button class="copy" id="copyBtn" type="button">Copy email address</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Back to top"><img src="img/tps-logo.png" alt="TPS"><span class="bar"></span><b>Cashper<span>Q</span></b></a>
+    <span>Loyalty &amp; rewards platform by TPS</span>
+    <span class="right">© 2026 TPS · www.tpsworldwide.com</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce || !("IntersectionObserver" in window)) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var el = e.target; io.unobserve(el);
+      if (el.hasAttribute("data-reveal")) el.classList.add("in");
+      if (el.hasAttribute("data-count")) {
+        var end = +el.getAttribute("data-count"), pre = el.getAttribute("data-prefix") || "", suf = el.getAttribute("data-suffix") || "", t0 = performance.now();
+        var tick = function (t) { var k = Math.min(1, (t - t0) / 1100), v = Math.round(end * (1 - Math.pow(1 - k, 3))); el.textContent = pre + v + suf; if (k < 1) requestAnimationFrame(tick); };
+        requestAnimationFrame(tick);
+      }
+    });
+  }, { threshold: 0.2 });
+  document.querySelectorAll("[data-reveal], [data-count]").forEach(function (el) {
+    var r = el.getBoundingClientRect();
+    if (r.top < window.innerHeight && el.hasAttribute("data-reveal")) return; // already on screen at load: leave it still
+    io.observe(el);
+  });
+})();
+(function () {
+  var btn = document.getElementById("copyBtn");
+  var email = document.getElementById("email");
+  btn.addEventListener("click", function () {
+    var text = email.textContent.trim();
+    var done = function () { btn.textContent = "Email address copied"; setTimeout(function () { btn.textContent = "Copy email address"; }, 2000); };
+    var fallback = function () {
+      var range = document.createRange(); range.selectNodeContents(email);
+      var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+      btn.textContent = "Selected: press Ctrl+C to copy";
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+  });
+})();
+</script>
+</body>
+</html>

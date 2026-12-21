@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CashperQ.ai · Loyalty &amp; rewards platform by TPS</title>
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="theme-color" content="#1E1B4B">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="CashperQ by TPS: the loyalty and rewards platform for any business. Seven reward engines, no-code rules, Open APIs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: alternating full-width bands (navy brand bands for product, light bands for argument), one 1180px column inside each. */
+:root {
+  --navy-900: #0F0D2E;
+  --navy-800: #1E1B4B;
+  --navy-700: #282470;
+  --navy-600: #312C85;
+  --blue: #4338CA;
+  --cyan: #FF7A59;
+  --cyan-soft: #FFB39E;
+  --amber: #FFB340;
+  --paper: #F6F6FB;
+  --paper-2: #ECEBF8;
+  --ink: #1E1B4B;
+  --ink-2: #4F4D6E;
+  --on-navy: #ECEBFA;
+  --on-navy-2: #B4B1DB;
+  --line-light: #DCDAEE;
+  --line-navy: #36327A;
+  --good: #1F9D57;
+  --bad: #D9480F;
+  --mid: #B7791F;
+  --font-display: "Manrope", "Segoe UI", Arial, sans-serif;
+  --font-body: "Inter", "Segoe UI", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, monospace;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.6 var(--font-body); -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+p { margin: 0; }
+.wrap { width: 100%; max-width: 1180px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.band { padding-block: 96px; }
+.band.navy { background: var(--navy-800); color: var(--on-navy); }
+.band.paper2 { background: var(--paper-2); }
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; font: 600 12px/1 var(--font-body); letter-spacing: 0.24em; text-transform: uppercase; color: var(--blue); }
+.eyebrow::before { content: ""; width: 26px; height: 2px; background: currentColor; }
+.navy .eyebrow, .hero .eyebrow, .demo .eyebrow { color: var(--cyan); }
+.sec-head { display: grid; gap: 14px; max-width: 720px; margin-bottom: 48px; }
+.sec-head h2 { font-size: clamp(28px, 4vw, 42px); line-height: 1.12; font-weight: 700; color: var(--navy-800); }
+.navy .sec-head h2 { color: #FFFFFF; }
+.sec-head p { font-size: 17px; color: var(--ink-2); max-width: 62ch; }
+.navy .sec-head p { color: var(--on-navy-2); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 50px; padding: 0 24px; border-radius: 12px; font: 600 15px/1 var(--font-body); text-decoration: none; transition: transform .15s, background .15s; border: 0; cursor: pointer; }
+.btn:focus-visible, a:focus-visible, button:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+.btn-primary { background: var(--cyan); color: var(--navy-900); }
+.btn-primary:hover { background: #FF946F; transform: translateY(-1px); }
+.btn-ghost { background: transparent; color: #FFFFFF; border: 1.5px solid #4C46A0; }
+.btn-ghost:hover { border-color: var(--cyan); }
+
+/* Nav */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--navy-900); }
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: rgba(15,13,46, 0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line-navy); }
+.nav .wrap { display: flex; align-items: center; gap: 24px; height: 72px; }
+.brand { display: flex; align-items: center; gap: 14px; text-decoration: none; color: #FFFFFF; }
+.brand img { width: 72px; height: auto; }
+.brand .bar { width: 1px; height: 24px; background: #4A4690; }
+.brand .cq-wordmark { height: 30px; width: auto; display: block; }
+footer .brand .cq-wordmark { height: 26px; }
+.nav-links { display: flex; gap: 26px; margin-left: auto; }
+.nav-links a { color: var(--on-navy-2); text-decoration: none; font-size: 14px; font-weight: 500; }
+.nav-links a:hover { color: #FFFFFF; }
+.nav .btn { height: 42px; padding: 0 18px; font-size: 14px; }
+@media (max-width: 900px) { .nav-links { display: none; } .nav .btn { margin-left: auto; } }
+@media (max-width: 520px) {
+  .nav .wrap { gap: 12px; height: 64px; }
+  .brand { gap: 10px; } .brand img { width: 54px; } .brand .cq-wordmark { height: 24px; }
+  .nav .btn { height: 38px; padding: 0 14px; font-size: 13px; }
+}
+
+/* Hero */
+.hero { background: radial-gradient(900px 600px at 78% 40%, #3730A3 0%, var(--navy-800) 58%, var(--navy-900) 100%); color: var(--on-navy); padding-block: 72px 88px; overflow: hidden; }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 48px; align-items: center; }
+.hero h1 { font-size: clamp(38px, 5.6vw, 62px); line-height: 1.04; font-weight: 700; color: #FFFFFF; margin-top: 20px; }
+.hero h1 span { color: var(--cyan); display: block; }
+.hero .lead { font-size: 18px; color: var(--on-navy-2); margin-top: 22px; max-width: 54ch; }
+.hero .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.hero .trust { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 34px; font-size: 13.5px; color: var(--on-navy-2); }
+.hero .trust span { display: inline-flex; align-items: center; gap: 8px; }
+.hero .trust span::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); }
+.devices { position: relative; aspect-ratio: 1.38; max-width: 100%; animation: rise .9s cubic-bezier(.2,.7,.2,1) both .1s; }
+@keyframes rise { from { transform: translateY(24px); } }
+.laptop { position: absolute; left: 0; top: 4%; width: 88%; }
+.laptop .lid { background: #0B0D12; border: 1.5px solid #2A2E38; border-radius: 16px 16px 5px 5px; padding: 2.2% 2.2% 2.6%; box-shadow: 0 30px 80px rgba(0,0,0,0.55); }
+.laptop .lid img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: left top; border-radius: 4px; }
+.laptop .base { width: 112%; margin-left: -6%; height: 16px; border-radius: 2px 2px 14px 14px; background: linear-gradient(180deg, #CDD3DE, #7E8698); }
+.iphone { position: absolute; right: 0; bottom: 0; width: 27%; filter: drop-shadow(0 24px 40px rgba(0,0,0,0.55)); }
+.chip-float { position: absolute; background: #FFFFFF; color: var(--ink); border-radius: 14px; padding: 10px 14px; display: flex; align-items: center; gap: 10px; box-shadow: 0 16px 36px rgba(0,0,0,0.35); font-size: 13px; line-height: 1.3; }
+.chip-float b { display: block; font-size: 14px; }
+.chip-float small { color: var(--ink-2); }
+.chip-float .dot { width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex: none; }
+.chip-earn { left: -4%; bottom: 8%; }
+.chip-earn .dot { background: #DFF4E8; color: var(--good); }
+@media (max-width: 960px) { .hero .wrap { grid-template-columns: minmax(0, 1fr); } .devices { margin-top: 12px; } }
+@media (max-width: 520px) { .chip-float { display: none; } }
+
+/* Motion: everything is visible at rest; these only add movement */
+.hero .reveal-load { animation: fadeUp .7s cubic-bezier(.2,.7,.2,1) both; }
+.hero .reveal-load:nth-child(2) { animation-delay: .08s; } .hero .reveal-load:nth-child(3) { animation-delay: .16s; }
+.hero .reveal-load:nth-child(4) { animation-delay: .24s; } .hero .reveal-load:nth-child(5) { animation-delay: .32s; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } }
+.iphone { animation: floatY 6s ease-in-out infinite alternate; }
+.chip-float { animation: pop .6s cubic-bezier(.2,1.4,.4,1) .7s both, floatY 5s ease-in-out 1.3s infinite alternate; }
+@keyframes floatY { from { transform: translateY(0); } to { transform: translateY(-10px); } }
+@keyframes pop { from { opacity: 0; transform: scale(.85); } }
+.btn-primary.pulse { box-shadow: 0 0 0 0 rgba(255,122,89,.55); animation: pulse 2.6s ease-out 1.2s infinite; }
+@keyframes pulse { 70% { box-shadow: 0 0 0 14px rgba(255,122,89,0); } 100% { box-shadow: 0 0 0 0 rgba(255,122,89,0); } }
+[data-reveal].in { animation: lift .7s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes lift { from { transform: translateY(26px); } }
+.engine, .who-card, .steps li { transition: transform .2s, box-shadow .2s, border-color .2s; }
+@media (hover: hover) {
+  .engine:hover, .steps li:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(67,56,202,.12); border-color: #C9C5EE; }
+  .who-card:hover { transform: translateY(-4px); border-color: #5B50D6; }
+  .engine:hover .ic { background: var(--cyan); color: var(--navy-900); }
+}
+
+/* Stats */
+.stats { background: var(--navy-900); color: var(--on-navy); border-top: 1px solid var(--line-navy); }
+.stats .wrap { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.stat { padding: 30px 24px; border-left: 1px solid var(--line-navy); }
+.stat:first-child { border-left: 0; padding-left: 0; }
+.stat b { display: block; white-space: nowrap; font: 700 34px/1 var(--font-display); color: var(--cyan); font-variant-numeric: tabular-nums; }
+.stat span { display: block; margin-top: 8px; font-size: 14px; color: var(--on-navy-2); }
+@media (max-width: 760px) { .stat { padding: 22px 14px; } .stat b { font-size: 27px; } .stats .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); } .stat:nth-child(3) { border-left: 0; padding-left: 0; } .stat { border-top: 1px solid var(--line-navy); } .stat:nth-child(-n+2) { border-top: 0; } }
+
+/* Problem */
+.problem { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: end; }
+.big-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.big-stat { border-top: 4px solid var(--blue); padding-top: 18px; }
+.big-stat b { display: block; font: 700 clamp(48px, 7vw, 72px)/1 var(--font-display); color: var(--blue); letter-spacing: -0.02em; }
+.big-stat span { display: block; margin-top: 10px; color: var(--ink-2); font-size: 15px; }
+@media (max-width: 860px) { .problem { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+
+/* Engines */
+.engines { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.engine { background: #FFFFFF; border: 1px solid var(--line-light); border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 10px; }
+.engine .ic { width: 44px; height: 44px; border-radius: 12px; background: #EEEDFC; display: flex; align-items: center; justify-content: center; color: var(--blue); }
+.engine h3 { font-size: 17px; font-weight: 600; color: var(--navy-800); }
+.engine p { font-size: 14.5px; color: var(--ink-2); line-height: 1.5; }
+.engine.combine { background: var(--navy-800); border-color: var(--navy-800); color: var(--on-navy); }
+.engine.combine .ic { background: var(--cyan); color: var(--navy-900); }
+.engine.combine h3 { color: #FFFFFF; }
+.engine.combine p { color: var(--on-navy-2); }
+@media (max-width: 960px) { .engines { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .engines { gap: 10px; } .engine { padding: 16px 14px; gap: 8px; } .engine .ic { width: 38px; height: 38px; } .engine h3 { font-size: 15px; } .engine p { font-size: 13px; } }
+
+/* Split sections */
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: center; }
+.split.flip > :first-child { order: 2; }
+@media (max-width: 900px) { .split { grid-template-columns: minmax(0, 1fr); gap: 40px; } .split.flip > :first-child { order: 0; } }
+.feature-list { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 18px; }
+.feature-list li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; align-items: start; }
+.feature-list .ic { width: 40px; height: 40px; border-radius: 11px; display: flex; align-items: center; justify-content: center; background: var(--navy-600); color: var(--cyan); }
+.feature-list b { display: block; font: 600 16px/1.35 var(--font-display); color: #FFFFFF; }
+.feature-list span { font-size: 14.5px; color: var(--on-navy-2); }
+.light-list .ic { background: #EEEDFC; color: var(--blue); }
+.light-list b { color: var(--navy-800); }
+.light-list span { color: var(--ink-2); }
+.phones { display: flex; justify-content: center; align-items: flex-end; gap: 28px; }
+.phones img { width: min(220px, 42%); filter: drop-shadow(0 24px 40px rgba(0,0,0,0.5)); }
+.phones img:last-child { margin-bottom: 40px; }
+
+/* API card */
+.api { min-width: 0; background: var(--navy-900); border: 1px solid var(--line-navy); border-radius: 16px; overflow: hidden; box-shadow: 0 24px 60px rgba(15,13,46,0.25); }
+.api-head { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--line-navy); font: 500 13px/1 var(--font-mono); color: var(--on-navy-2); }
+.api-head .verb { background: var(--cyan); color: var(--navy-900); border-radius: 6px; padding: 4px 8px; font-weight: 600; }
+.api-head .ms { margin-left: auto; color: #3FD486; }
+.api pre { margin: 0; padding: 18px 20px; overflow-x: auto; font: 400 13px/1.65 var(--font-mono); color: #DCE6F8; }
+.api .k { color: var(--cyan-soft); } .api .s { color: #FFD08A; } .api .n { color: #9EF0B9; } .api .c { color: #8A86C0; }
+.dash-frame { margin-top: 18px; border-radius: 14px; overflow: hidden; border: 6px solid #0B0D12; box-shadow: 0 24px 60px rgba(15,13,46,0.3); }
+.dash-frame img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: left top; }
+.tech { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.tech span { font-size: 13px; padding: 6px 12px; border-radius: 20px; background: #FFFFFF; border: 1px solid var(--line-light); color: var(--ink-2); }
+
+/* Comparison */
+.table-wrap { overflow-x: auto; border-radius: 16px; border: 1px solid var(--line-light); background: #FFFFFF; }
+table { width: 100%; border-collapse: collapse; min-width: 720px; font-size: 15px; }
+th, td { text-align: left; padding: 16px 20px; border-bottom: 1px solid var(--line-light); vertical-align: top; }
+thead th { font: 600 12px/1.2 var(--font-body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-2); background: #F8F8FC; }
+tbody th { font-weight: 600; color: var(--navy-800); width: 20%; }
+tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+td.us, th.us { background: #F0EFFD; }
+thead th.us { color: var(--blue); }
+@media (max-width: 640px) {
+  .table-wrap { border: 0; background: transparent; overflow: visible; }
+  table, tbody, tr, th, td { display: block; min-width: 0; width: auto; }
+  table { min-width: 0; }
+  thead { display: none; }
+  tbody { display: grid; gap: 12px; }
+  tbody tr { background: #FFFFFF; border: 1px solid var(--line-light); border-radius: 14px; overflow: hidden; }
+  tbody th { width: auto; padding: 14px 16px 6px; border: 0; font-size: 16px; }
+  tbody td { padding: 6px 16px; border: 0; font-size: 14.5px; }
+  tbody td::before { content: attr(data-label); display: block; font: 600 11px/1.4 var(--font-body); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 2px; }
+  tbody td.us { margin-top: 6px; padding-block: 12px 14px; }
+  tbody tr:last-child th, tbody tr:last-child td { border: 0; }
+}
+.mark { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; font-size: 12px; font-weight: 700; margin-right: 8px; vertical-align: -3px; }
+.mark.y { background: #DFF4E8; color: var(--good); } .mark.n { background: #FDE7DD; color: var(--bad); } .mark.m { background: #FFF1D6; color: var(--mid); }
+
+/* Who */
+.who { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.who-card { border: 1px solid var(--line-navy); background: var(--navy-700); border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 8px; }
+.who-card .tag { font: 600 12px/1 var(--font-body); letter-spacing: 0.18em; text-transform: uppercase; }
+.who-card h3 { font-size: 18px; color: #FFFFFF; font-weight: 600; }
+.who-card p { font-size: 14.5px; color: var(--on-navy-2); }
+@media (max-width: 960px) { .who { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .who { grid-template-columns: 1fr; } }
+
+/* Results */
+.results { display: grid; grid-template-columns: minmax(0, 1.2fr) repeat(2, minmax(0, 1fr)); gap: 32px; align-items: end; }
+.results .r b { display: block; font: 700 clamp(52px, 7vw, 76px)/1 var(--font-display); color: var(--blue); }
+.results .r span { display: block; margin-top: 8px; color: var(--ink-2); }
+.results .note { font-size: 13px; color: var(--ink-2); margin-top: 18px; }
+@media (max-width: 860px) { .results { grid-template-columns: repeat(2, minmax(0, 1fr)); } .results > :first-child { grid-column: 1 / -1; } }
+
+/* Steps */
+.steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; counter-reset: s; }
+.steps li { background: #FFFFFF; border: 1px solid var(--line-light); border-radius: 16px; padding: 20px; counter-increment: s; }
+.steps li::before { content: "0" counter(s); display: block; font: 600 13px/1 var(--font-mono); color: var(--cyan); background: var(--navy-800); width: fit-content; padding: 6px 8px; border-radius: 7px; margin-bottom: 14px; }
+.steps b { display: block; font: 600 16px/1.3 var(--font-display); color: var(--navy-800); }
+.steps span { display: block; margin-top: 6px; font-size: 14px; color: var(--ink-2); }
+@media (max-width: 960px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .steps { grid-template-columns: 1fr; } }
+
+/* Demo CTA */
+.demo { background: radial-gradient(800px 500px at 20% 0%, #3730A3 0%, var(--navy-800) 60%); color: var(--on-navy); }
+.demo-card { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 40px; align-items: center; border: 1px solid #4F46E5; border-radius: 22px; padding: 44px; background: rgba(30,27,75, 0.55); }
+.demo-card h2 { font-size: clamp(28px, 4vw, 40px); line-height: 1.12; color: #FFFFFF; }
+.demo-card p { color: var(--on-navy-2); margin-top: 14px; font-size: 17px; max-width: 52ch; }
+.contact { display: grid; gap: 14px; justify-items: start; }
+.contact .row { display: flex; align-items: center; gap: 16px; }
+.contact .qr { width: 108px; height: 108px; padding: 8px; border-radius: 12px; border: 1px solid #3F3A8C; background: var(--navy-900); }
+.contact .addr { font: 500 15px/1.5 var(--font-body); color: #FFFFFF; min-width: 0; overflow-wrap: anywhere; }
+.contact .row { flex-wrap: wrap; }
+.contact .addr small { display: block; color: var(--on-navy-2); font-size: 13px; }
+.copy { background: transparent; color: var(--cyan); border: 1px solid #3F3A8C; border-radius: 9px; height: 36px; padding: 0 12px; font: 500 13px/1 var(--font-body); cursor: pointer; }
+.copy:hover { border-color: var(--cyan); }
+@media (max-width: 860px) { .demo-card { grid-template-columns: minmax(0, 1fr); padding: 26px 22px; } }
+
+footer { background: var(--navy-900); color: var(--on-navy-2); font-size: 13.5px; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; padding-block: 28px; }
+footer .brand img { width: 60px; }
+footer .right { margin-left: auto; }
+
+/* CashperQ.ai loading splash: the C draws itself, the coin drops in, then the C slides left and the name slides out from behind it */
+.cqb { display: inline-flex; line-height: 0; --cqb-c: #4338CA; --cqb-coin: #FF7A59; --cqb-word: #1E1B4B; --cqb-ai: #4338CA; --cqb-tag: #6B6A8E; }
+.cqb.on-dark { --cqb-c: #FFFFFF; --cqb-word: #FFFFFF; --cqb-ai: #FF7A59; --cqb-tag: rgba(255, 255, 255, .62); }
+.cqb-svg { display: block; overflow: visible; }
+.cqb-c { fill: none; stroke: var(--cqb-c); } .cqb-coin { fill: var(--cqb-coin); } .cqb-w { fill: var(--cqb-word); } .cqb-ai { fill: var(--cqb-ai); } .cqb-tag { fill: var(--cqb-tag); }
+.cqb-anim .cqb-pop { transform-box: fill-box; transform-origin: center; animation: cqb-pop .6s cubic-bezier(.2, .9, .3, 1.2) both; }
+.cqb-anim .cqb-c { stroke-dasharray: 100; animation: cqb-draw .7s cubic-bezier(.6, 0, .3, 1) .05s both; }
+.cqb-anim .cqb-coin { transform-box: fill-box; transform-origin: center; animation: cqb-coin .45s cubic-bezier(.3, 1.7, .5, 1) .55s both; }
+.cqb-anim .cqb-slide { animation: cqb-slide .65s cubic-bezier(.7, 0, .2, 1) 1s both; }
+.cqb-anim .cqb-word { animation: cqb-word .65s cubic-bezier(.7, 0, .2, 1) 1s both; }
+.cqb-anim .cqb-tag { animation: cqb-tag .5s ease-out 1.55s both; }
+@keyframes cqb-pop { from { transform: scale(.35) rotate(-140deg); opacity: 0; } 60% { opacity: 1; } to { transform: none; opacity: 1; } }
+@keyframes cqb-draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@keyframes cqb-coin { from { transform: translateY(-60%) scale(0); } to { transform: none; } }
+@keyframes cqb-slide { from { transform: translateX(var(--from)); } to { transform: none; } }
+@keyframes cqb-word { from { transform: translateX(calc(var(--tw) * -1)); } to { transform: none; } }
+@keyframes cqb-tag { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.cq-splash { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; background: var(--navy-800); transition: opacity .5s ease, visibility .5s; }
+.cq-splash .cqb-svg { width: min(440px, 74vw); height: auto; }
+.cq-splash.out { opacity: 0; visibility: hidden; pointer-events: none; }
+</style>
+</head>
+<body>
+<script>
+/* Loading splash with the logo intro, shown on every page load and refresh */
+(function () {
+  var el = document.createElement("div"); el.className = "cq-splash"; el.setAttribute("aria-hidden", "true");
+  el.innerHTML = '<span class="cqb cqb-anim on-dark"><svg class="cqb-svg" viewBox="0 -79.20 586.95 138.50" aria-hidden="true" focusable="false"><g class="cqb-slide" style="--from:255.0px"><g class="cqb-pop"><path class="cqb-c" d="M68.10 -60.90A35.20 35.20 0 1 0 68.10 -11.10" stroke-width="16.00" pathLength="100"/><circle class="cqb-coin" cx="64.00" cy="-36.00" r="12.00"/></g></g><defs><clipPath id="cqbClipSplash"><rect x="87.0" y="-89.2" width="516.9" height="123.2"/></clipPath></defs><g class="cqb-slide" style="--from:255.0px"><g clip-path="url(#cqbClipSplash)"><g class="cqb-word" style="--tw:755.9px"><path class="cqb-w" d="M107 1.5Q101.2 1.5 97.2 -0.7Q93.2 -3 91.1 -6.7Q89 -10.4 89 -14.9Q89 -18.7 90.2 -21.8Q91.3 -24.9 93.9 -27.2Q96.5 -29.6 100.8 -31.2Q103.8 -32.3 107.9 -33.2Q112.1 -34 117.3 -34.8Q122.6 -35.6 128.9 -36.5L124 -33.8Q124 -38.6 121.7 -40.9Q119.4 -43.1 114 -43.1Q111 -43.1 107.8 -41.7Q104.5 -40.2 103.2 -36.5L90.9 -40.4Q93 -47.1 98.6 -51.3Q104.2 -55.5 114 -55.5Q121.2 -55.5 126.7 -53.3Q132.2 -51.1 135.1 -45.7Q136.7 -42.7 137 -39.7Q137.3 -36.7 137.3 -33V0H125.4V-11.1L127.1 -8.8Q123.2 -3.4 118.6 -0.9Q114 1.5 107 1.5ZM109.9 -9.2Q113.7 -9.2 116.2 -10.5Q118.8 -11.9 120.3 -13.6Q121.8 -15.2 122.4 -16.4Q123.5 -18.6 123.6 -21.5Q123.8 -24.5 123.8 -26.4L127.8 -25.4Q121.8 -24.4 118 -23.7Q114.2 -23.1 112 -22.5Q109.7 -22 107.9 -21.3Q105.9 -20.5 104.7 -19.6Q103.5 -18.7 102.9 -17.6Q102.3 -16.4 102.3 -15.1Q102.3 -13.2 103.2 -11.9Q104.2 -10.6 105.8 -9.9Q107.5 -9.2 109.9 -9.2ZM168.9 1.5Q158.7 1.5 152.4 -3.1Q146.2 -7.8 144.8 -16.2L158.7 -18.3Q159.6 -14.5 162.5 -12.4Q165.4 -10.2 169.9 -10.2Q173.6 -10.2 175.6 -11.6Q177.6 -13.1 177.6 -15.6Q177.6 -17.2 176.8 -18.2Q176 -19.2 173.2 -20.1Q170.5 -21.1 164.6 -22.6Q158 -24.3 154.1 -26.4Q150.1 -28.5 148.4 -31.4Q146.6 -34.4 146.6 -38.5Q146.6 -43.7 149.2 -47.5Q151.9 -51.4 156.7 -53.4Q161.6 -55.5 168.1 -55.5Q174.5 -55.5 179.4 -53.5Q184.2 -51.6 187.3 -48Q190.3 -44.4 191 -39.5L177.1 -37Q176.8 -40 174.5 -41.8Q172.2 -43.5 168.4 -43.8Q164.7 -44.1 162.4 -42.8Q160.1 -41.6 160.1 -39.2Q160.1 -37.8 161.1 -36.9Q162.1 -35.9 165.1 -34.9Q168.2 -33.9 174.5 -32.3Q180.7 -30.7 184.4 -28.6Q188.1 -26.5 189.8 -23.5Q191.5 -20.5 191.5 -16.3Q191.5 -8 185.5 -3.2Q179.5 1.5 168.9 1.5ZM236.8 0V-25.5Q236.8 -27.4 236.6 -30.2Q236.4 -33.1 235.4 -36Q234.3 -38.9 231.9 -40.9Q229.6 -42.8 225.2 -42.8Q223.4 -42.8 221.4 -42.2Q219.4 -41.7 217.7 -40.1Q215.9 -38.6 214.8 -35.5Q213.7 -32.5 213.7 -27.4L205.9 -31.1Q205.9 -37.5 208.5 -43.1Q211.1 -48.7 216.3 -52.2Q221.6 -55.6 229.5 -55.6Q235.8 -55.6 239.8 -53.5Q243.8 -51.3 246.1 -48Q248.3 -44.7 249.2 -41.1Q250.2 -37.6 250.4 -34.6Q250.6 -31.7 250.6 -30.3V0ZM199.9 0V-72H212V-35H213.7V0ZM287.6 1.5Q279.6 1.5 274.1 -2.2Q268.8 -6 266 -12.5Q263.3 -18.9 263.3 -27Q263.3 -35.1 266 -41.5Q268.7 -48 273.9 -51.8Q279.2 -55.5 286.9 -55.5Q294.6 -55.5 300.4 -51.8Q306.1 -48.1 309.3 -41.7Q312.5 -35.2 312.5 -27Q312.5 -18.9 309.4 -12.5Q306.2 -6 300.6 -2.2Q295.1 1.5 287.6 1.5ZM261 24V-54H273V-17H274.7V24ZM285.4 -10.6Q289.8 -10.6 292.6 -12.8Q295.4 -15 296.8 -18.7Q298.1 -22.5 298.1 -27Q298.1 -31.5 296.7 -35.2Q295.3 -39 292.4 -41.2Q289.4 -43.4 284.9 -43.4Q280.6 -43.4 278 -41.4Q275.4 -39.3 274.2 -35.6Q273 -31.9 273 -27Q273 -22.1 274.2 -18.4Q275.4 -14.7 278.1 -12.7Q280.9 -10.6 285.4 -10.6ZM346.1 1.5Q337.8 1.5 331.5 -2.1Q325.1 -5.7 321.6 -11.9Q318 -18.2 318 -26.3Q318 -35.1 321.5 -41.7Q325 -48.2 331.1 -51.9Q337.3 -55.5 345.3 -55.5Q353.8 -55.5 359.8 -51.5Q365.7 -47.5 368.5 -40.2Q371.4 -33 370.6 -23.2H357.1V-28.2Q357.1 -36.5 354.5 -40.1Q351.9 -43.7 345.9 -43.7Q338.9 -43.7 335.7 -39.5Q332.4 -35.2 332.4 -27Q332.4 -19.5 335.7 -15.3Q338.9 -11.2 345.3 -11.2Q349.3 -11.2 352.1 -13Q355 -14.7 356.5 -18L370.1 -14.1Q367.1 -6.7 360.5 -2.6Q353.9 1.5 346.1 1.5ZM328.2 -23.2V-33.3H364V-23.2ZM379.3 0V-54H391.3V-40.8L390 -42.5Q391.1 -45.3 392.8 -47.6Q394.6 -49.9 397.1 -51.4Q399.1 -52.6 401.4 -53.3Q403.7 -54 406.1 -54.1Q408.6 -54.3 411 -54V-41.3Q408.8 -42 405.8 -41.8Q402.8 -41.6 400.4 -40.4Q398 -39.3 396.4 -37.5Q394.7 -35.6 393.9 -33.2Q393 -30.7 393 -27.6V0ZM474.3 1.5 453.3 -19.4 461.7 -27.8 482.6 -6.9ZM448.9 1.5Q438.1 1.5 430.3 -3.2Q422.4 -7.9 418.2 -16.4Q414 -24.8 414 -36Q414 -47.2 418.2 -55.7Q422.4 -64.1 430.3 -68.8Q438.1 -73.5 448.9 -73.5Q459.7 -73.5 467.5 -68.8Q475.4 -64.1 479.6 -55.7Q483.8 -47.2 483.8 -36Q483.8 -24.8 479.6 -16.4Q475.4 -7.9 467.5 -3.2Q459.7 1.5 448.9 1.5ZM448.9 -11.3Q455.8 -11.2 460.3 -14.2Q464.9 -17.3 467.1 -22.9Q469.4 -28.5 469.4 -36Q469.4 -43.5 467.1 -49Q464.9 -54.5 460.3 -57.5Q455.8 -60.6 448.9 -60.7Q442.1 -60.8 437.5 -57.8Q432.9 -54.7 430.7 -49.1Q428.4 -43.5 428.4 -36Q428.4 -28.5 430.7 -23Q432.9 -17.5 437.5 -14.4Q442.1 -11.4 448.9 -11.3Z"/><path class="cqb-ai" d="M496.4 0V-9.8H506.2V0ZM536.1 1.5Q530.1 1.5 526 -0.7Q521.9 -3 519.9 -6.6Q517.8 -10.2 517.8 -14.6Q517.8 -18.9 519.4 -22Q521 -25.1 524 -27.2Q526.9 -29.2 531 -30.5Q534.9 -31.5 539.7 -32.3Q544.4 -33.1 549.3 -33.7Q554.2 -34.4 558.5 -35L555.3 -33.1Q555.4 -40.3 552.4 -43.8Q549.4 -47.2 542 -47.2Q537.1 -47.2 533.4 -45Q529.8 -42.8 528.2 -37.8L519.8 -40.3Q521.8 -47.4 527.3 -51.5Q532.9 -55.5 542.1 -55.5Q549.4 -55.5 554.7 -52.9Q560 -50.2 562.3 -45Q563.4 -42.5 563.8 -39.5Q564 -36.6 564 -33.4V0H556.1V-13L558 -11.8Q554.9 -5.2 549.5 -1.9Q544 1.5 536.1 1.5ZM537.5 -6Q542.3 -6 545.8 -7.7Q549.3 -9.4 551.5 -12.2Q553.6 -15.1 554.3 -18.4Q555 -20.9 555.1 -24Q555.2 -27.1 555.2 -28.7L558.3 -27.4Q553.9 -26.8 549.8 -26.2Q545.5 -25.7 541.8 -25Q538 -24.4 535 -23.6Q532.8 -22.9 530.9 -21.8Q529 -20.7 527.8 -18.9Q526.6 -17.2 526.6 -14.7Q526.6 -12.5 527.8 -10.5Q528.9 -8.5 531.3 -7.2Q533.6 -6 537.5 -6ZM577 -63.6V-72.8H585.9V-63.6ZM577 0V-54H585.9V0Z"/></g></g></g><path class="cqb-tag" d="M1.6 58V43.6H4V55.7H10.4V58ZM19.9 58.3Q17.7 58.3 16.2 57.4Q14.6 56.4 13.8 54.7Q13 53 13 50.8Q13 48.6 13.8 46.9Q14.6 45.2 16.2 44.2Q17.7 43.3 19.9 43.3Q22 43.3 23.6 44.2Q25.1 45.2 25.9 46.9Q26.8 48.6 26.8 50.8Q26.8 53 25.9 54.7Q25.1 56.4 23.6 57.4Q22 58.3 19.9 58.3ZM19.9 56Q21.3 56 22.3 55.4Q23.2 54.7 23.7 53.6Q24.2 52.4 24.2 50.8Q24.2 49.2 23.7 48.1Q23.2 46.9 22.3 46.2Q21.3 45.6 19.9 45.6Q18.4 45.6 17.5 46.2Q16.5 46.9 16 48Q15.5 49.2 15.5 50.8Q15.5 52.4 16 53.5Q16.5 54.7 17.4 55.4Q18.4 56 19.9 56ZM34 58V52.1L29.1 43.6H31.9L35.2 49.3L38.5 43.6H41.3L36.4 52.1V58ZM43.4 58 47.9 43.6H51.5L56 58H53.5L49.4 45.1H49.9L45.9 58ZM45.9 54.9V52.6H53.5V54.9ZM59.7 58V43.6H62.1V55.7H68.5V58ZM75.3 58V45.9H70.7V43.6H82.4V45.9H77.7V58ZM89.2 58V52.1L84.3 43.6H87.1L90.4 49.3L93.7 43.6H96.5L91.6 52.1V58ZM110.1 58.3Q108.9 58.3 107.8 57.9Q106.8 57.6 106.1 56.8Q105.5 56.2 105.2 55.4Q105 54.7 104.9 53.9Q104.9 53 105.2 52.2Q105.4 51.5 105.9 50.9Q106.1 50.6 106.4 50.4Q106.6 50.2 106.8 50.1Q106.2 49.4 105.9 48.8Q105.6 48.2 105.6 47.4Q105.6 46.1 106.3 45.1Q107 44.1 108.2 43.7Q108.7 43.5 109.2 43.4Q109.7 43.3 110.2 43.3Q111.2 43.3 112 43.6Q112.9 43.9 113.5 44.5Q113.9 44.9 114.2 45.4Q114.4 45.8 114.6 46.3L112.2 46.8Q112 46.4 111.7 46.1Q111.4 45.8 111 45.7Q110.6 45.6 110.2 45.6Q109.5 45.6 109 45.8Q108.5 46 108.3 46.4Q108.1 46.8 108.1 47.4Q108.1 47.9 108.3 48.2Q108.4 48.5 108.7 48.8Q108.9 49 109.2 49.2Q109.4 49.5 109.7 49.7L113.3 53.1Q113.3 52.9 113.3 52.7Q113.3 52.4 113.3 52.2V50.5H115.4V53.1Q115.4 53.6 115.4 54.1Q115.4 54.6 115.3 54.9L117.1 56.6L115.5 58.2L114.1 56.9Q113.6 57.4 113 57.7Q112.4 58 111.8 58.1Q111.3 58.2 110.9 58.3Q110.5 58.3 110.1 58.3ZM110.2 56Q110.5 56 110.8 56Q111.1 56 111.3 55.9Q111.7 55.8 112 55.6Q112.2 55.5 112.4 55.3L108.6 51.8Q108.3 51.9 108.1 52Q107.9 52.2 107.8 52.4Q107.6 52.6 107.5 53Q107.4 53.3 107.4 53.7Q107.4 54.2 107.5 54.5Q107.6 54.9 107.9 55.2Q108.2 55.6 108.9 55.8Q109.6 56 110.2 56ZM126.1 58V43.6H132.1Q132.3 43.6 132.6 43.6Q132.9 43.6 133.2 43.7Q134.4 43.9 135.3 44.5Q136.1 45.1 136.5 46.1Q136.9 47.1 136.9 48.3Q136.9 50 136 51.3Q135.1 52.6 133.2 52.9L132.2 53H128.5V58ZM134.4 58 131.5 52.1 134 51.6 137.1 58ZM128.5 50.7H131.9Q132.2 50.7 132.4 50.7Q132.7 50.7 132.9 50.6Q133.5 50.5 133.8 50.1Q134.2 49.7 134.3 49.2Q134.4 48.8 134.4 48.3Q134.4 47.8 134.3 47.3Q134.2 46.9 133.8 46.5Q133.5 46.1 132.9 46Q132.7 45.9 132.4 45.9Q132.2 45.9 131.9 45.9H128.5ZM141 58V43.6H150.3V45.9H143.4V49.4H149.1V51.7H143.4V55.7H150.3V58ZM157.4 58 153.2 43.6H155.8L158.6 54L161.5 43.6L164 43.6L166.9 54L169.8 43.6H172.3L168.1 58H165.7L162.8 47.8L159.8 58ZM174.6 58 179.2 43.6H182.7L187.2 58H184.7L180.6 45.1H181.2L177.1 58ZM177.1 54.9V52.6H184.7V54.9ZM190.7 58V43.6H196.7Q196.9 43.6 197.2 43.6Q197.5 43.6 197.8 43.7Q199.1 43.9 199.9 44.5Q200.7 45.1 201.1 46.1Q201.5 47.1 201.5 48.3Q201.5 50 200.6 51.3Q199.7 52.6 197.9 52.9L196.8 53H193.1V58ZM199 58 196.2 52.1 198.6 51.6 201.7 58ZM193.1 50.7H196.6Q196.8 50.7 197 50.7Q197.3 50.7 197.5 50.6Q198.1 50.5 198.4 50.1Q198.8 49.7 198.9 49.2Q199.1 48.8 199.1 48.3Q199.1 47.8 198.9 47.3Q198.8 46.9 198.4 46.5Q198.1 46.1 197.5 46Q197.3 45.9 197 45.9Q196.8 45.9 196.6 45.9H193.1ZM205.6 58V43.6H210.2Q210.4 43.6 210.9 43.6Q211.5 43.6 212 43.7Q213.7 43.9 214.9 44.9Q216 45.9 216.6 47.4Q217.3 49 217.3 50.8Q217.3 52.6 216.6 54.2Q216 55.7 214.9 56.7Q213.7 57.7 212 57.9Q211.5 58 210.9 58Q210.4 58 210.2 58ZM208.1 55.7H210.2Q210.5 55.7 211 55.7Q211.4 55.7 211.8 55.6Q212.8 55.4 213.5 54.7Q214.1 54 214.4 53Q214.7 51.9 214.7 50.8Q214.7 49.6 214.4 48.6Q214.1 47.6 213.4 46.9Q212.8 46.2 211.8 46Q211.4 45.9 211 45.9Q210.5 45.9 210.2 45.9H208.1ZM226.7 58.3Q225.1 58.3 223.8 57.8Q222.6 57.2 221.7 56.2Q220.9 55.1 220.7 53.7L223.2 53.4Q223.5 54.6 224.5 55.3Q225.5 56 226.8 56Q227.6 56 228.3 55.8Q228.9 55.6 229.4 55.1Q229.8 54.6 229.8 54Q229.8 53.7 229.7 53.4Q229.6 53.2 229.4 53Q229.2 52.8 228.9 52.6Q228.6 52.4 228.2 52.3L224.5 51.2Q224 51.1 223.4 50.8Q222.9 50.6 222.4 50.2Q221.9 49.8 221.6 49.1Q221.3 48.5 221.3 47.5Q221.3 46.1 222 45.2Q222.7 44.2 223.9 43.8Q225.1 43.3 226.5 43.3Q228 43.3 229.2 43.8Q230.3 44.3 231.1 45.3Q231.9 46.2 232.2 47.5L229.6 48Q229.5 47.2 229 46.7Q228.5 46.1 227.9 45.9Q227.2 45.6 226.5 45.6Q225.8 45.6 225.2 45.8Q224.5 46 224.2 46.4Q223.8 46.9 223.8 47.4Q223.8 47.9 224.1 48.3Q224.4 48.6 224.9 48.8Q225.4 49 225.9 49.1L228.5 49.9Q229 50 229.6 50.2Q230.3 50.5 230.9 50.9Q231.5 51.3 231.9 52Q232.3 52.7 232.3 53.8Q232.3 54.9 231.8 55.8Q231.4 56.6 230.6 57.2Q229.8 57.7 228.8 58Q227.8 58.3 226.7 58.3ZM243.2 53.2Q242.5 53.2 242.1 52.8Q241.7 52.3 241.7 51.7Q241.7 51.1 242.1 50.6Q242.5 50.2 243.2 50.2Q243.8 50.2 244.2 50.6Q244.6 51.1 244.6 51.7Q244.6 52.3 244.2 52.8Q243.8 53.2 243.2 53.2ZM254.6 58V43.6H260.3Q261.8 43.6 262.7 44.2Q263.6 44.8 264.1 45.7Q264.6 46.6 264.6 47.6Q264.6 48.8 264 49.6Q263.4 50.4 262.5 50.7V50.2Q263.8 50.5 264.5 51.5Q265.2 52.5 265.2 53.7Q265.2 55 264.7 56Q264.2 56.9 263.3 57.5Q262.3 58 260.9 58ZM257 55.7H260.6Q261.2 55.7 261.7 55.5Q262.2 55.2 262.5 54.8Q262.8 54.3 262.8 53.6Q262.8 53.1 262.5 52.6Q262.3 52.1 261.8 51.9Q261.3 51.6 260.7 51.6H257ZM257 49.4H260.3Q260.8 49.4 261.2 49.2Q261.6 49 261.9 48.6Q262.1 48.2 262.1 47.6Q262.1 46.9 261.6 46.4Q261.1 45.9 260.3 45.9H257ZM272.4 58V52.1L267.5 43.6H270.3L273.6 49.3L276.9 43.6H279.8L274.9 52.1V58ZM292 58V45.9H287.4V43.6H299.1V45.9H294.4V58ZM302.4 58V43.6H308.3Q308.5 43.6 308.9 43.6Q309.2 43.6 309.5 43.7Q310.7 43.9 311.6 44.5Q312.4 45.1 312.8 46.1Q313.2 47.1 313.2 48.3Q313.2 49.5 312.8 50.4Q312.4 51.4 311.5 52.1Q310.7 52.7 309.5 52.9Q309.2 52.9 308.9 53Q308.5 53 308.3 53H304.8V58ZM304.8 50.7H308.2Q308.4 50.7 308.7 50.7Q308.9 50.7 309.1 50.6Q309.7 50.5 310.1 50.1Q310.4 49.7 310.6 49.2Q310.7 48.8 310.7 48.3Q310.7 47.8 310.6 47.3Q310.4 46.9 310.1 46.5Q309.7 46.1 309.1 46Q308.9 45.9 308.7 45.9Q308.4 45.9 308.2 45.9H304.8ZM322.2 58.3Q320.6 58.3 319.3 57.8Q318.1 57.2 317.3 56.2Q316.4 55.1 316.2 53.7L318.7 53.4Q319 54.6 320 55.3Q321 56 322.3 56Q323.1 56 323.8 55.8Q324.5 55.6 324.9 55.1Q325.3 54.6 325.3 54Q325.3 53.7 325.2 53.4Q325.1 53.2 324.9 53Q324.7 52.8 324.4 52.6Q324.1 52.4 323.7 52.3L320 51.2Q319.5 51.1 319 50.8Q318.4 50.6 317.9 50.2Q317.4 49.8 317.1 49.1Q316.8 48.5 316.8 47.5Q316.8 46.1 317.5 45.2Q318.2 44.2 319.4 43.8Q320.6 43.3 322 43.3Q323.5 43.3 324.7 43.8Q325.8 44.3 326.6 45.3Q327.4 46.2 327.7 47.5L325.1 48Q325 47.2 324.5 46.7Q324.1 46.1 323.4 45.9Q322.8 45.6 322 45.6Q321.3 45.6 320.7 45.8Q320.1 46 319.7 46.4Q319.3 46.9 319.3 47.4Q319.3 47.9 319.6 48.3Q320 48.6 320.4 48.8Q320.9 49 321.4 49.1L324 49.9Q324.5 50 325.2 50.2Q325.8 50.5 326.4 50.9Q327 51.3 327.4 52Q327.8 52.7 327.8 53.8Q327.8 54.9 327.4 55.8Q326.9 56.6 326.1 57.2Q325.3 57.7 324.3 58Q323.3 58.3 322.2 58.3Z"/></svg></span>';
+  document.body.insertBefore(el, document.body.firstChild);
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  setTimeout(function () { el.classList.add("out"); setTimeout(function () { el.remove(); }, 600); }, reduce ? 700 : 2500);
+})();
+</script>
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="CashperQ by TPS, back to top"><img src="img/tps-logo.png" alt="TPS"><span class="bar"></span><svg xmlns="http://www.w3.org/2000/svg" viewBox="-0.00 -79.20 585.95 103.20" class="cq-wordmark" role="img" aria-label="CashperQ.ai"><path d="M68.10 -60.90 A35.20 35.20 0 1 0 68.10 -11.10" fill="none" stroke="#FFFFFF" stroke-width="16.00"/><circle cx="64.00" cy="-36.00" r="12.00" fill="#FF7A59"/><path d="M107.0 1.5Q101.2 1.5 97.17500000000001 -0.7250000000000001Q93.15 -2.95 91.075 -6.675000000000001Q89.0 -10.4 89.0 -14.9Q89.0 -18.650000000000002 90.15 -21.75Q91.3 -24.85 93.875 -27.225Q96.45 -29.6 100.8 -31.200000000000003Q103.8 -32.300000000000004 107.94999999999999 -33.150000000000006Q112.1 -34.0 117.35 -34.775000000000006Q122.6 -35.550000000000004 128.9 -36.5L124.0 -33.800000000000004Q124.0 -38.6 121.7 -40.85Q119.4 -43.1 114.0 -43.1Q111.0 -43.1 107.75 -41.650000000000006Q104.5 -40.2 103.2 -36.5L90.9 -40.400000000000006Q92.95 -47.1 98.6 -51.3Q104.25 -55.5 114.0 -55.5Q121.15 -55.5 126.7 -53.3Q132.25 -51.1 135.1 -45.7Q136.7 -42.7 137.0 -39.7Q137.3 -36.7 137.3 -33.0V0.0H125.4V-11.100000000000001L127.1 -8.8Q123.15 -3.35 118.575 -0.925Q114.0 1.5 107.0 1.5ZM109.9 -9.200000000000001Q113.65 -9.200000000000001 116.22500000000001 -10.525000000000002Q118.80000000000001 -11.850000000000001 120.325 -13.55Q121.85 -15.25 122.4 -16.400000000000002Q123.45 -18.6 123.625 -21.525000000000002Q123.80000000000001 -24.450000000000003 123.80000000000001 -26.400000000000002L127.80000000000001 -25.400000000000002Q121.75 -24.400000000000002 118.0 -23.725Q114.25 -23.05 111.95 -22.5Q109.65 -21.950000000000003 107.9 -21.3Q105.9 -20.5 104.67500000000001 -19.575000000000003Q103.45 -18.650000000000002 102.875 -17.55Q102.3 -16.45 102.3 -15.100000000000001Q102.3 -13.25 103.225 -11.925Q104.15 -10.600000000000001 105.85 -9.900000000000002Q107.55 -9.200000000000001 109.9 -9.200000000000001Z M168.9 1.5Q158.70000000000002 1.5 152.425 -3.125Q146.15 -7.75 144.8 -16.2L158.70000000000002 -18.3Q159.55 -14.5 162.47500000000002 -12.350000000000001Q165.4 -10.200000000000001 169.9 -10.200000000000001Q173.60000000000002 -10.200000000000001 175.60000000000002 -11.625Q177.60000000000002 -13.05 177.60000000000002 -15.600000000000001Q177.60000000000002 -17.2 176.8 -18.175Q176.0 -19.150000000000002 173.22500000000002 -20.1Q170.45000000000002 -21.05 164.60000000000002 -22.6Q158.0 -24.3 154.05 -26.4Q150.10000000000002 -28.5 148.35000000000002 -31.425Q146.60000000000002 -34.35 146.60000000000002 -38.5Q146.60000000000002 -43.7 149.25 -47.525000000000006Q151.9 -51.35 156.72500000000002 -53.425Q161.55 -55.5 168.10000000000002 -55.5Q174.45000000000002 -55.5 179.35000000000002 -53.55Q184.25 -51.6 187.275 -48.0Q190.3 -44.400000000000006 191.0 -39.5L177.10000000000002 -37.0Q176.75 -40.0 174.5 -41.75Q172.25 -43.5 168.4 -43.800000000000004Q164.65 -44.050000000000004 162.375 -42.800000000000004Q160.10000000000002 -41.550000000000004 160.10000000000002 -39.2Q160.10000000000002 -37.800000000000004 161.07500000000002 -36.85Q162.05 -35.9 165.125 -34.9Q168.20000000000002 -33.9 174.5 -32.300000000000004Q180.65 -30.700000000000003 184.375 -28.575000000000003Q188.10000000000002 -26.450000000000003 189.8 -23.475Q191.5 -20.5 191.5 -16.3Q191.5 -8.0 185.5 -3.25Q179.5 1.5 168.9 1.5Z M236.8 0.0V-25.5Q236.8 -27.35 236.60000000000002 -30.225Q236.4 -33.1 235.35000000000002 -36.0Q234.3 -38.900000000000006 231.925 -40.85000000000001Q229.55 -42.800000000000004 225.2 -42.800000000000004Q223.45 -42.800000000000004 221.45 -42.25Q219.45 -41.7 217.7 -40.125Q215.95 -38.550000000000004 214.825 -35.5Q213.7 -32.45 213.7 -27.400000000000002L205.9 -31.1Q205.9 -37.5 208.5 -43.1Q211.1 -48.7 216.325 -52.150000000000006Q221.55 -55.6 229.5 -55.6Q235.85 -55.6 239.85 -53.45Q243.85 -51.300000000000004 246.075 -48.0Q248.3 -44.7 249.25 -41.125Q250.2 -37.550000000000004 250.39999999999998 -34.6Q250.6 -31.650000000000002 250.6 -30.3V0.0ZM199.9 0.0V-72.0H212.0V-35.0H213.7V0.0Z M287.6 1.5Q279.55 1.5 274.15 -2.25Q268.75 -6.0 266.025 -12.450000000000001Q263.3 -18.900000000000002 263.3 -27.0Q263.3 -35.1 266.0 -41.55Q268.7 -48.0 273.95 -51.75Q279.2 -55.5 286.9 -55.5Q294.65 -55.5 300.4 -51.8Q306.15 -48.1 309.325 -41.675Q312.5 -35.25 312.5 -27.0Q312.5 -18.900000000000002 309.375 -12.450000000000001Q306.25 -6.0 300.65 -2.25Q295.05 1.5 287.6 1.5ZM261.0 24.0V-54.0H273.0V-17.0H274.7V24.0ZM285.4 -10.600000000000001Q289.8 -10.600000000000001 292.6 -12.8Q295.4 -15.0 296.75 -18.725Q298.1 -22.450000000000003 298.1 -27.0Q298.1 -31.5 296.70000000000005 -35.225Q295.3 -38.95 292.375 -41.175000000000004Q289.45 -43.400000000000006 284.9 -43.400000000000006Q280.65 -43.400000000000006 278.025 -41.35000000000001Q275.4 -39.300000000000004 274.2 -35.6Q273.0 -31.900000000000002 273.0 -27.0Q273.0 -22.1 274.2 -18.400000000000002Q275.4 -14.700000000000001 278.125 -12.650000000000002Q280.85 -10.600000000000001 285.4 -10.600000000000001Z M346.1 1.5Q337.8 1.5 331.475 -2.075Q325.15 -5.65 321.575 -11.925Q318.0 -18.2 318.0 -26.3Q318.0 -35.15 321.5 -41.7Q325.0 -48.25 331.15 -51.875Q337.3 -55.5 345.3 -55.5Q353.8 -55.5 359.75 -51.5Q365.7 -47.5 368.54999999999995 -40.25Q371.4 -33.0 370.55 -23.200000000000003H357.1V-28.200000000000003Q357.1 -36.45 354.475 -40.075Q351.85 -43.7 345.9 -43.7Q338.95 -43.7 335.67499999999995 -39.475Q332.4 -35.25 332.4 -27.0Q332.4 -19.450000000000003 335.67499999999995 -15.325000000000003Q338.95 -11.200000000000001 345.3 -11.200000000000001Q349.3 -11.200000000000001 352.15 -12.950000000000001Q355.0 -14.700000000000001 356.5 -18.0L370.1 -14.100000000000001Q367.05 -6.7 360.475 -2.6Q353.9 1.5 346.1 1.5ZM328.2 -23.200000000000003V-33.300000000000004H364.0V-23.200000000000003Z M379.3 0.0V-54.0H391.3V-40.800000000000004L390.0 -42.5Q391.05 -45.300000000000004 392.8 -47.60000000000001Q394.55 -49.900000000000006 397.1 -51.400000000000006Q399.05 -52.6 401.35 -53.275000000000006Q403.65000000000003 -53.95 406.1 -54.125Q408.55 -54.300000000000004 411.0 -54.0V-41.300000000000004Q408.75 -42.0 405.775 -41.775000000000006Q402.8 -41.550000000000004 400.40000000000003 -40.400000000000006Q398.0 -39.300000000000004 396.35 -37.475Q394.7 -35.65 393.85 -33.175Q393.0 -30.700000000000003 393.0 -27.6V0.0Z M474.3 1.5 453.3 -19.400000000000002 461.7 -27.8 482.6 -6.9ZM448.9 1.5Q438.1 1.5 430.275 -3.2Q422.45 -7.9 418.225 -16.35Q414.0 -24.8 414.0 -36.0Q414.0 -47.2 418.225 -55.650000000000006Q422.45 -64.10000000000001 430.275 -68.80000000000001Q438.1 -73.5 448.9 -73.5Q459.7 -73.5 467.525 -68.80000000000001Q475.35 -64.10000000000001 479.57500000000005 -55.650000000000006Q483.8 -47.2 483.8 -36.0Q483.8 -24.8 479.57500000000005 -16.35Q475.35 -7.9 467.525 -3.2Q459.7 1.5 448.9 1.5ZM448.9 -11.3Q455.75 -11.200000000000001 460.3 -14.25Q464.85 -17.3 467.125 -22.9Q469.4 -28.5 469.4 -36.0Q469.4 -43.5 467.125 -49.0Q464.85 -54.5 460.3 -57.55Q455.75 -60.6 448.9 -60.7Q442.05 -60.800000000000004 437.5 -57.75Q432.95 -54.7 430.67499999999995 -49.1Q428.4 -43.5 428.4 -36.0Q428.4 -28.5 430.67499999999995 -23.0Q432.95 -17.5 437.5 -14.45Q442.05 -11.4 448.9 -11.3Z" fill="#FFFFFF"/><path d="M496.40000000000003 0.0V-9.8H506.2V0.0Z M536.15 1.5Q530.0999999999999 1.5 526.0249999999999 -0.7250000000000001Q521.9499999999999 -2.95 519.875 -6.6Q517.8 -10.25 517.8 -14.600000000000001Q517.8 -18.85 519.425 -21.975Q521.05 -25.1 524.0 -27.175Q526.9499999999999 -29.25 531.05 -30.450000000000003Q534.9 -31.5 539.675 -32.275000000000006Q544.4499999999999 -33.050000000000004 549.3499999999999 -33.7Q554.25 -34.35 558.5 -34.95L555.3 -33.1Q555.4499999999999 -40.300000000000004 552.425 -43.75Q549.4 -47.2 542.0 -47.2Q537.0999999999999 -47.2 533.425 -44.975Q529.75 -42.75 528.25 -37.75L519.8 -40.300000000000004Q521.75 -47.400000000000006 527.3499999999999 -51.45Q532.9499999999999 -55.5 542.0999999999999 -55.5Q549.4499999999999 -55.5 554.7249999999999 -52.875Q560.0 -50.25 562.3 -44.95Q563.4499999999999 -42.45 563.75 -39.525000000000006Q564.05 -36.6 564.05 -33.4V0.0H556.15V-12.950000000000001L558.0 -11.75Q554.9499999999999 -5.2 549.4749999999999 -1.85Q544.0 1.5 536.15 1.5ZM537.5 -5.95Q542.3 -5.95 545.8249999999999 -7.675000000000001Q549.3499999999999 -9.4 551.5 -12.225000000000001Q553.65 -15.05 554.3 -18.400000000000002Q555.05 -20.900000000000002 555.125 -23.975Q555.1999999999999 -27.05 555.1999999999999 -28.700000000000003L558.3 -27.35Q553.9499999999999 -26.75 549.75 -26.200000000000003Q545.55 -25.650000000000002 541.8 -25.025000000000002Q538.05 -24.400000000000002 535.05 -23.55Q532.8499999999999 -22.85 530.925 -21.75Q529.0 -20.650000000000002 527.825 -18.925Q526.65 -17.2 526.65 -14.65Q526.65 -12.450000000000001 527.775 -10.450000000000001Q528.9 -8.450000000000001 531.275 -7.200000000000001Q533.65 -5.95 537.5 -5.95Z M577.05 -63.550000000000004V-72.75H585.9499999999999V-63.550000000000004ZM577.05 0.0V-54.0H585.9499999999999V0.0Z" fill="#FF7A59"/></svg></a>
+    <div class="nav-links">
+      <a href="#platform">Platform</a>
+      <a href="#customers">Customer app</a>
+      <a href="#business">For your team</a>
+      <a href="#compare">Compare</a>
+      <a href="#how">How it works</a>
+    </div>
+    <a class="btn btn-primary" href="#demo">Schedule a demo</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow reveal-load">Loyalty &amp; rewards platform</span>
+      <h1 class="reveal-load">Reward every transaction. <span>Launch in weeks, not months.</span></h1>
+      <p class="lead reveal-load">CashperQ gives any business seven reward engines in one platform. Your team sets the rules without code, and Open APIs connect it to the systems you already run, from POS and e-commerce to apps and CRM.</p>
+      <div class="ctas reveal-load">
+        <a class="btn btn-primary pulse" href="#demo">Schedule a demo</a>
+        <a class="btn btn-ghost" href="#platform">See the platform</a>
+      </div>
+      <div class="trust reveal-load"><span>Built by TPS, a technology partner since 1996</span><span>On-premise or private cloud</span><span>PostgreSQL or Oracle</span></div>
+    </div>
+    <div class="devices" role="img" aria-label="CashperQ back-office dashboard on a laptop next to the customer app on an iPhone">
+      <div class="laptop">
+        <div class="lid"><img src="img/dashboard.jpg" alt=""></div>
+        <div class="base"></div>
+      </div>
+      <img class="iphone" src="img/iphone-home.png" alt="">
+      <div class="chip-float chip-earn"><span class="dot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span><b>+25 points earned</b><small>Purchase · AED 2,500</small></span></div>
+    </div>
+  </div>
+</header>
+
+<section class="stats" aria-label="CashperQ at a glance">
+  <div class="wrap">
+    <div class="stat"><b data-count="7">7</b><span>reward engines, combined in one transaction</span></div>
+    <div class="stat"><b data-count="50" data-prefix="~" data-suffix=" ms">~50 ms</b><span>to process an earn request</span></div>
+    <div class="stat"><b data-count="24">24</b><span>ready-made reports for your team</span></div>
+    <div class="stat"><b>1 ledger</b><span>immutable, fully audited</span></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="why-h">
+  <div class="wrap problem">
+    <div class="sec-head" style="margin-bottom: 0;">
+      <span class="eyebrow">Why loyalty, why now</span>
+      <h2 id="why-h">Customers don’t complain. They just leave.</h2>
+      <p>Marketplaces, super apps and cashback platforms compete for the same customers. Classic loyalty gives a point per currency unit and little else, and every new offer waits in a change-request queue.</p>
+    </div>
+    <div data-reveal class="big-stats">
+      <div class="big-stat"><b>5–25×</b><span>more expensive to win a new customer than to keep one</span></div>
+      <div class="big-stat"><b>70%</b><span>of digital customers churn within 90 days without engagement</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band paper2" id="platform" aria-labelledby="eng-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">The platform</span>
+      <h2 id="eng-h">Seven reward engines. One platform.</h2>
+      <p>Each engine is configured in the rules engine and can run alongside the others, so one transaction can earn points, move a tier, trigger a campaign and pay cashback, all reconciled in one ledger.</p>
+    </div>
+    <div data-reveal class="engines">
+      <article class="engine"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/></svg></span><h3>Points</h3><p>Earn on purchases, payments and visits, with rates by channel, amount and segment.</p></article>
+      <article class="engine"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg></span><h3>Tiers</h3><p>Silver to Diamond, with automatic upgrades, downgrades and tier multipliers.</p></article>
+      <article class="engine"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.5"/></svg></span><h3>Category incentives</h3><p>Boost groceries, fuel or travel partners with category multipliers.</p></article>
+      <article class="engine"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h3l6 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M17 8a5 5 0 0 1 0 8"/></svg></span><h3>Campaigns</h3><p>Time-boxed offers with stacking rules and caps, live in minutes.</p></article>
+      <article class="engine"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M19 8v6M16 11h6"/></svg></span><h3>Referrals</h3><p>Reward customers who bring new customers, for both sides.</p></article>
+      <article class="engine"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></span><h3>Cashback</h3><p>Its own rules engine, posting instant value back to the customer.</p></article>
+      <article class="engine"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M6 3h12v7a6 6 0 0 1-12 0zM12 16v4M8 21h8"/></svg></span><h3>Gamification</h3><p>Daily spins, challenges, badges and leaderboards that bring customers back.</p></article>
+      <article class="engine combine"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><h3>Combine them all</h3><p>Every engine in one transaction, reconciled in one immutable ledger.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band navy" id="customers" aria-labelledby="cust-h">
+  <div class="wrap split">
+    <div>
+      <div class="sec-head" style="margin-bottom: 0;">
+        <span class="eyebrow">For your customers</span>
+        <h2 id="cust-h">Rewards they see, use and come back for</h2>
+        <p>CashperQ runs behind your mobile app, website, stores and partner channels through the same APIs.</p>
+      </div>
+      <ul class="feature-list">
+        <li><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg></span><div><b>Points in real time</b><span>Credited the moment a purchase or payment is made.</span></div></li>
+        <li><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span><div><b>Pay with points</b><span>One toggle at checkout turns points into an instant discount.</span></div></li>
+        <li><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4z"/></svg></span><div><b>Vouchers on the spot</b><span>Restaurant, fuel, shopping and top-up vouchers with a scannable code.</span></div></li>
+        <li><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg></span><div><b>Tiers and challenges</b><span>Visible progress to the next tier and weekly goals with bonus points.</span></div></li>
+      </ul>
+    </div>
+    <div data-reveal class="phones" role="img" aria-label="Customer app on iPhone: points balance with Gold tier progress, and checkout paying AED 80 after a 200-point discount">
+      <img src="img/iphone-home.png" alt="">
+      <img src="img/iphone-pay.png" alt="">
+    </div>
+  </div>
+</section>
+
+<section class="band" id="business" aria-labelledby="bank-h">
+  <div class="wrap split flip">
+    <div>
+      <div class="sec-head" style="margin-bottom: 0;">
+        <span class="eyebrow">For your team</span>
+        <h2 id="bank-h">Enterprise-grade. Run by business teams.</h2>
+        <p>Marketing and loyalty teams launch offers, tiers and campaigns in the portal. Your POS, e-commerce, apps and CRM call one versioned REST API to earn, redeem, pay cashback and use vouchers.</p>
+      </div>
+      <ul class="feature-list light-list">
+        <li><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></span><div><b>No-code rules engine</b><span>Fixed and dynamic rules, stacking and caps, without a release.</span></div></li>
+        <li><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg></span><div><b>Live dashboards and 24 reports</b><span>Points, redemptions, cashback and liability, with live monitoring.</span></div></li>
+        <li><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/></svg></span><div><b>Casper, the AI assistant</b><span>Answers questions, finds screens and prepares reports in the portal.</span></div></li>
+      </ul>
+      <div class="tech"><span>.NET 8 microservices</span><span>Multi-tenant, schema per tenant</span><span>OAuth 2.0</span><span>PostgreSQL 16+ or Oracle 19c</span><span>On-premise or private cloud</span></div>
+    </div>
+    <div>
+      <div data-reveal class="api" aria-label="Example earn request to the CashperQ API">
+        <div class="api-head"><span class="verb">POST</span>/loyalty/v1/earn<span class="ms">~50 ms</span></div>
+<pre><span class="c">// request</span>
+{
+  <span class="k">"customerId"</span>: <span class="s">"C0001"</span>,
+  <span class="k">"txnCategoryId"</span>: <span class="s">"GROCERIES"</span>,
+  <span class="k">"amount"</span>: <span class="n">2500.00</span>,
+  <span class="k">"currency"</span>: <span class="s">"AED"</span>,
+  <span class="k">"sourceChannel"</span>: <span class="s">"POS"</span>
+}
+<span class="c">// response</span>
+{ <span class="k">"responseCode"</span>: <span class="s">"000"</span>, <span class="k">"earnPoints"</span>: <span class="n">25</span> }</pre>
+      </div>
+      <div class="dash-frame"><img src="img/dashboard.jpg" alt="CashperQ back-office dashboard showing points earned, points redeemed, redemption rate and transactions"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band paper2" id="compare" aria-labelledby="cmp-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Compare</span>
+      <h2 id="cmp-h">Legacy loyalty, points-only tools and CashperQ</h2>
+    </div>
+    <div data-reveal class="table-wrap">
+      <table>
+        <thead><tr><th scope="col"><span class="visually-hidden"></span></th><th scope="col">Legacy loyalty</th><th scope="col">Points-only tools</th><th scope="col" class="us">CashperQ</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Reward logic</th><td data-label="Legacy loyalty"><span class="mark n" aria-label="No">✕</span>Points per spend only</td><td data-label="Points-only tools"><span class="mark m" aria-label="Partly">~</span>Points and basic tiers</td><td data-label="CashperQ" class="us"><span class="mark y" aria-label="Yes">✓</span>Seven engines, combined</td></tr>
+          <tr><th scope="row">Changing rules</th><td data-label="Legacy loyalty"><span class="mark n" aria-label="No">✕</span>Vendor change request</td><td data-label="Points-only tools"><span class="mark m" aria-label="Partly">~</span>Within its templates</td><td data-label="CashperQ" class="us"><span class="mark y" aria-label="Yes">✓</span>No-code, live in minutes</td></tr>
+          <tr><th scope="row">Integration</th><td data-label="Legacy loyalty"><span class="mark n" aria-label="No">✕</span>Custom interfaces</td><td data-label="Points-only tools"><span class="mark m" aria-label="Partly">~</span>Files or one channel</td><td data-label="CashperQ" class="us"><span class="mark y" aria-label="Yes">✓</span>Open REST APIs and bulk import</td></tr>
+          <tr><th scope="row">Insight</th><td data-label="Legacy loyalty"><span class="mark n" aria-label="No">✕</span>Static reports</td><td data-label="Points-only tools"><span class="mark m" aria-label="Partly">~</span>Basic dashboards</td><td data-label="CashperQ" class="us"><span class="mark y" aria-label="Yes">✓</span>Live dashboards, 24 reports, AI assistant</td></tr>
+          <tr><th scope="row">Deployment</th><td data-label="Legacy loyalty"><span class="mark m" aria-label="Partly">~</span>On-premise monolith</td><td data-label="Points-only tools"><span class="mark n" aria-label="No">✕</span>Vendor cloud only</td><td data-label="CashperQ" class="us"><span class="mark y" aria-label="Yes">✓</span>On-premise or private cloud</td></tr>
+          <tr><th scope="row">Audit and control</th><td data-label="Legacy loyalty"><span class="mark n" aria-label="No">✕</span>Limited trail</td><td data-label="Points-only tools"><span class="mark m" aria-label="Partly">~</span>Data held by the vendor</td><td data-label="CashperQ" class="us"><span class="mark y" aria-label="Yes">✓</span>Immutable ledger, every request audited</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band navy" aria-labelledby="who-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Who it’s for</span>
+      <h2 id="who-h">One engine for every loyalty programme</h2>
+    </div>
+    <div data-reveal class="who">
+      <article class="who-card"><span class="tag" style="color: #8FE3A8;">Retail &amp; e-commerce</span><h3>Visit to repeat</h3><p>Category boosts, vouchers and cashback that bring shoppers back.</p></article>
+      <article class="who-card"><span class="tag" style="color: #FF9A62;">Telecom</span><h3>Top-up to reward</h3><p>Recharges, bundles and referrals turned into points and offers.</p></article>
+      <article class="who-card"><span class="tag" style="color: #FFC23D;">Travel &amp; hospitality</span><h3>Booking to loyalty</h3><p>Stays, flights and dining that earn towards tier benefits.</p></article>
+      <article class="who-card"><span class="tag" style="color: var(--cyan-soft);">Financial services</span><h3>Spend to reward</h3><p>Cards, payments and wallets with tiers, cashback and daily spins.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="res-h">
+  <div class="wrap results" data-reveal>
+    <div class="sec-head" style="margin-bottom: 0;">
+      <span class="eyebrow">The result</span>
+      <h2 id="res-h">Loyalty that pays for itself</h2>
+      <p class="note">Average results reported by TPS clients.</p>
+    </div>
+    <div class="r"><b>+35%</b><span>repeat purchase rate</span></div>
+    <div class="r"><b>+28%</b><span>customer lifetime value in the first 12 months</span></div>
+  </div>
+</section>
+
+<section class="band paper2" id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">How it works</span>
+      <h2 id="how-h">From first workshop to a live programme</h2>
+      <p>A standard delivery with SIT and UAT, run in Waterfall or Agile to suit your team.</p>
+    </div>
+    <ol data-reveal class="steps">
+      <li><b>Scope</b><span>Agree goals, rewards and channels in a workshop.</span></li>
+      <li><b>Configure</b><span>Set up tiers, rules, campaigns and rewards.</span></li>
+      <li><b>Integrate</b><span>Connect POS, e-commerce, apps and CRM through the APIs.</span></li>
+      <li><b>Test</b><span>System integration testing and UAT sign-off.</span></li>
+      <li><b>Launch</b><span>Go live, then keep improving with your own team.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band demo" id="demo" aria-labelledby="demo-h">
+  <div class="wrap">
+    <div data-reveal class="demo-card">
+      <div>
+        <span class="eyebrow">Let’s talk</span>
+        <h2 id="demo-h" style="margin-top: 14px;">See CashperQ with your own products.</h2>
+        <p>A personalised demo of the portal and customer journeys with your rewards, your rules and your channels, and how CashperQ connects to your systems.</p>
+      </div>
+      <div class="contact">
+        <div class="row">
+          <img class="qr" src="img/qr.png" alt="QR code to contact TPS">
+          <div class="addr"><span id="email">marketing@tpsworldwide.com</span><small>www.tpsworldwide.com</small></div>
+        </div>
+        <button class="copy" id="copyBtn" type="button">Copy email address</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Back to top"><img src="img/tps-logo.png" alt="TPS"><span class="bar"></span><svg xmlns="http://www.w3.org/2000/svg" viewBox="-0.00 -79.20 585.95 103.20" class="cq-wordmark" role="img" aria-label="CashperQ.ai"><path d="M68.10 -60.90 A35.20 35.20 0 1 0 68.10 -11.10" fill="none" stroke="#FFFFFF" stroke-width="16.00"/><circle cx="64.00" cy="-36.00" r="12.00" fill="#FF7A59"/><path d="M107.0 1.5Q101.2 1.5 97.17500000000001 -0.7250000000000001Q93.15 -2.95 91.075 -6.675000000000001Q89.0 -10.4 89.0 -14.9Q89.0 -18.650000000000002 90.15 -21.75Q91.3 -24.85 93.875 -27.225Q96.45 -29.6 100.8 -31.200000000000003Q103.8 -32.300000000000004 107.94999999999999 -33.150000000000006Q112.1 -34.0 117.35 -34.775000000000006Q122.6 -35.550000000000004 128.9 -36.5L124.0 -33.800000000000004Q124.0 -38.6 121.7 -40.85Q119.4 -43.1 114.0 -43.1Q111.0 -43.1 107.75 -41.650000000000006Q104.5 -40.2 103.2 -36.5L90.9 -40.400000000000006Q92.95 -47.1 98.6 -51.3Q104.25 -55.5 114.0 -55.5Q121.15 -55.5 126.7 -53.3Q132.25 -51.1 135.1 -45.7Q136.7 -42.7 137.0 -39.7Q137.3 -36.7 137.3 -33.0V0.0H125.4V-11.100000000000001L127.1 -8.8Q123.15 -3.35 118.575 -0.925Q114.0 1.5 107.0 1.5ZM109.9 -9.200000000000001Q113.65 -9.200000000000001 116.22500000000001 -10.525000000000002Q118.80000000000001 -11.850000000000001 120.325 -13.55Q121.85 -15.25 122.4 -16.400000000000002Q123.45 -18.6 123.625 -21.525000000000002Q123.80000000000001 -24.450000000000003 123.80000000000001 -26.400000000000002L127.80000000000001 -25.400000000000002Q121.75 -24.400000000000002 118.0 -23.725Q114.25 -23.05 111.95 -22.5Q109.65 -21.950000000000003 107.9 -21.3Q105.9 -20.5 104.67500000000001 -19.575000000000003Q103.45 -18.650000000000002 102.875 -17.55Q102.3 -16.45 102.3 -15.100000000000001Q102.3 -13.25 103.225 -11.925Q104.15 -10.600000000000001 105.85 -9.900000000000002Q107.55 -9.200000000000001 109.9 -9.200000000000001Z M168.9 1.5Q158.70000000000002 1.5 152.425 -3.125Q146.15 -7.75 144.8 -16.2L158.70000000000002 -18.3Q159.55 -14.5 162.47500000000002 -12.350000000000001Q165.4 -10.200000000000001 169.9 -10.200000000000001Q173.60000000000002 -10.200000000000001 175.60000000000002 -11.625Q177.60000000000002 -13.05 177.60000000000002 -15.600000000000001Q177.60000000000002 -17.2 176.8 -18.175Q176.0 -19.150000000000002 173.22500000000002 -20.1Q170.45000000000002 -21.05 164.60000000000002 -22.6Q158.0 -24.3 154.05 -26.4Q150.10000000000002 -28.5 148.35000000000002 -31.425Q146.60000000000002 -34.35 146.60000000000002 -38.5Q146.60000000000002 -43.7 149.25 -47.525000000000006Q151.9 -51.35 156.72500000000002 -53.425Q161.55 -55.5 168.10000000000002 -55.5Q174.45000000000002 -55.5 179.35000000000002 -53.55Q184.25 -51.6 187.275 -48.0Q190.3 -44.400000000000006 191.0 -39.5L177.10000000000002 -37.0Q176.75 -40.0 174.5 -41.75Q172.25 -43.5 168.4 -43.800000000000004Q164.65 -44.050000000000004 162.375 -42.800000000000004Q160.10000000000002 -41.550000000000004 160.10000000000002 -39.2Q160.10000000000002 -37.800000000000004 161.07500000000002 -36.85Q162.05 -35.9 165.125 -34.9Q168.20000000000002 -33.9 174.5 -32.300000000000004Q180.65 -30.700000000000003 184.375 -28.575000000000003Q188.10000000000002 -26.450000000000003 189.8 -23.475Q191.5 -20.5 191.5 -16.3Q191.5 -8.0 185.5 -3.25Q179.5 1.5 168.9 1.5Z M236.8 0.0V-25.5Q236.8 -27.35 236.60000000000002 -30.225Q236.4 -33.1 235.35000000000002 -36.0Q234.3 -38.900000000000006 231.925 -40.85000000000001Q229.55 -42.800000000000004 225.2 -42.800000000000004Q223.45 -42.800000000000004 221.45 -42.25Q219.45 -41.7 217.7 -40.125Q215.95 -38.550000000000004 214.825 -35.5Q213.7 -32.45 213.7 -27.400000000000002L205.9 -31.1Q205.9 -37.5 208.5 -43.1Q211.1 -48.7 216.325 -52.150000000000006Q221.55 -55.6 229.5 -55.6Q235.85 -55.6 239.85 -53.45Q243.85 -51.300000000000004 246.075 -48.0Q248.3 -44.7 249.25 -41.125Q250.2 -37.550000000000004 250.39999999999998 -34.6Q250.6 -31.650000000000002 250.6 -30.3V0.0ZM199.9 0.0V-72.0H212.0V-35.0H213.7V0.0Z M287.6 1.5Q279.55 1.5 274.15 -2.25Q268.75 -6.0 266.025 -12.450000000000001Q263.3 -18.900000000000002 263.3 -27.0Q263.3 -35.1 266.0 -41.55Q268.7 -48.0 273.95 -51.75Q279.2 -55.5 286.9 -55.5Q294.65 -55.5 300.4 -51.8Q306.15 -48.1 309.325 -41.675Q312.5 -35.25 312.5 -27.0Q312.5 -18.900000000000002 309.375 -12.450000000000001Q306.25 -6.0 300.65 -2.25Q295.05 1.5 287.6 1.5ZM261.0 24.0V-54.0H273.0V-17.0H274.7V24.0ZM285.4 -10.600000000000001Q289.8 -10.600000000000001 292.6 -12.8Q295.4 -15.0 296.75 -18.725Q298.1 -22.450000000000003 298.1 -27.0Q298.1 -31.5 296.70000000000005 -35.225Q295.3 -38.95 292.375 -41.175000000000004Q289.45 -43.400000000000006 284.9 -43.400000000000006Q280.65 -43.400000000000006 278.025 -41.35000000000001Q275.4 -39.300000000000004 274.2 -35.6Q273.0 -31.900000000000002 273.0 -27.0Q273.0 -22.1 274.2 -18.400000000000002Q275.4 -14.700000000000001 278.125 -12.650000000000002Q280.85 -10.600000000000001 285.4 -10.600000000000001Z M346.1 1.5Q337.8 1.5 331.475 -2.075Q325.15 -5.65 321.575 -11.925Q318.0 -18.2 318.0 -26.3Q318.0 -35.15 321.5 -41.7Q325.0 -48.25 331.15 -51.875Q337.3 -55.5 345.3 -55.5Q353.8 -55.5 359.75 -51.5Q365.7 -47.5 368.54999999999995 -40.25Q371.4 -33.0 370.55 -23.200000000000003H357.1V-28.200000000000003Q357.1 -36.45 354.475 -40.075Q351.85 -43.7 345.9 -43.7Q338.95 -43.7 335.67499999999995 -39.475Q332.4 -35.25 332.4 -27.0Q332.4 -19.450000000000003 335.67499999999995 -15.325000000000003Q338.95 -11.200000000000001 345.3 -11.200000000000001Q349.3 -11.200000000000001 352.15 -12.950000000000001Q355.0 -14.700000000000001 356.5 -18.0L370.1 -14.100000000000001Q367.05 -6.7 360.475 -2.6Q353.9 1.5 346.1 1.5ZM328.2 -23.200000000000003V-33.300000000000004H364.0V-23.200000000000003Z M379.3 0.0V-54.0H391.3V-40.800000000000004L390.0 -42.5Q391.05 -45.300000000000004 392.8 -47.60000000000001Q394.55 -49.900000000000006 397.1 -51.400000000000006Q399.05 -52.6 401.35 -53.275000000000006Q403.65000000000003 -53.95 406.1 -54.125Q408.55 -54.300000000000004 411.0 -54.0V-41.300000000000004Q408.75 -42.0 405.775 -41.775000000000006Q402.8 -41.550000000000004 400.40000000000003 -40.400000000000006Q398.0 -39.300000000000004 396.35 -37.475Q394.7 -35.65 393.85 -33.175Q393.0 -30.700000000000003 393.0 -27.6V0.0Z M474.3 1.5 453.3 -19.400000000000002 461.7 -27.8 482.6 -6.9ZM448.9 1.5Q438.1 1.5 430.275 -3.2Q422.45 -7.9 418.225 -16.35Q414.0 -24.8 414.0 -36.0Q414.0 -47.2 418.225 -55.650000000000006Q422.45 -64.10000000000001 430.275 -68.80000000000001Q438.1 -73.5 448.9 -73.5Q459.7 -73.5 467.525 -68.80000000000001Q475.35 -64.10000000000001 479.57500000000005 -55.650000000000006Q483.8 -47.2 483.8 -36.0Q483.8 -24.8 479.57500000000005 -16.35Q475.35 -7.9 467.525 -3.2Q459.7 1.5 448.9 1.5ZM448.9 -11.3Q455.75 -11.200000000000001 460.3 -14.25Q464.85 -17.3 467.125 -22.9Q469.4 -28.5 469.4 -36.0Q469.4 -43.5 467.125 -49.0Q464.85 -54.5 460.3 -57.55Q455.75 -60.6 448.9 -60.7Q442.05 -60.800000000000004 437.5 -57.75Q432.95 -54.7 430.67499999999995 -49.1Q428.4 -43.5 428.4 -36.0Q428.4 -28.5 430.67499999999995 -23.0Q432.95 -17.5 437.5 -14.45Q442.05 -11.4 448.9 -11.3Z" fill="#FFFFFF"/><path d="M496.40000000000003 0.0V-9.8H506.2V0.0Z M536.15 1.5Q530.0999999999999 1.5 526.0249999999999 -0.7250000000000001Q521.9499999999999 -2.95 519.875 -6.6Q517.8 -10.25 517.8 -14.600000000000001Q517.8 -18.85 519.425 -21.975Q521.05 -25.1 524.0 -27.175Q526.9499999999999 -29.25 531.05 -30.450000000000003Q534.9 -31.5 539.675 -32.275000000000006Q544.4499999999999 -33.050000000000004 549.3499999999999 -33.7Q554.25 -34.35 558.5 -34.95L555.3 -33.1Q555.4499999999999 -40.300000000000004 552.425 -43.75Q549.4 -47.2 542.0 -47.2Q537.0999999999999 -47.2 533.425 -44.975Q529.75 -42.75 528.25 -37.75L519.8 -40.300000000000004Q521.75 -47.400000000000006 527.3499999999999 -51.45Q532.9499999999999 -55.5 542.0999999999999 -55.5Q549.4499999999999 -55.5 554.7249999999999 -52.875Q560.0 -50.25 562.3 -44.95Q563.4499999999999 -42.45 563.75 -39.525000000000006Q564.05 -36.6 564.05 -33.4V0.0H556.15V-12.950000000000001L558.0 -11.75Q554.9499999999999 -5.2 549.4749999999999 -1.85Q544.0 1.5 536.15 1.5ZM537.5 -5.95Q542.3 -5.95 545.8249999999999 -7.675000000000001Q549.3499999999999 -9.4 551.5 -12.225000000000001Q553.65 -15.05 554.3 -18.400000000000002Q555.05 -20.900000000000002 555.125 -23.975Q555.1999999999999 -27.05 555.1999999999999 -28.700000000000003L558.3 -27.35Q553.9499999999999 -26.75 549.75 -26.200000000000003Q545.55 -25.650000000000002 541.8 -25.025000000000002Q538.05 -24.400000000000002 535.05 -23.55Q532.8499999999999 -22.85 530.925 -21.75Q529.0 -20.650000000000002 527.825 -18.925Q526.65 -17.2 526.65 -14.65Q526.65 -12.450000000000001 527.775 -10.450000000000001Q528.9 -8.450000000000001 531.275 -7.200000000000001Q533.65 -5.95 537.5 -5.95Z M577.05 -63.550000000000004V-72.75H585.9499999999999V-63.550000000000004ZM577.05 0.0V-54.0H585.9499999999999V0.0Z" fill="#FF7A59"/></svg></a>
+    <span>Loyalty &amp; rewards platform by TPS</span>
+    <span class="right">© 2026 TPS · www.tpsworldwide.com</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce || !("IntersectionObserver" in window)) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var el = e.target; io.unobserve(el);
+      if (el.hasAttribute("data-reveal")) el.classList.add("in");
+      if (el.hasAttribute("data-count")) {
+        var end = +el.getAttribute("data-count"), pre = el.getAttribute("data-prefix") || "", suf = el.getAttribute("data-suffix") || "", t0 = performance.now();
+        var tick = function (t) { var k = Math.min(1, (t - t0) / 1100), v = Math.round(end * (1 - Math.pow(1 - k, 3))); el.textContent = pre + v + suf; if (k < 1) requestAnimationFrame(tick); };
+        requestAnimationFrame(tick);
+      }
+    });
+  }, { threshold: 0.2 });
+  document.querySelectorAll("[data-reveal], [data-count]").forEach(function (el) {
+    var r = el.getBoundingClientRect();
+    if (r.top < window.innerHeight && el.hasAttribute("data-reveal")) return; // already on screen at load: leave it still
+    io.observe(el);
+  });
+})();
+(function () {
+  var btn = document.getElementById("copyBtn");
+  var email = document.getElementById("email");
+  btn.addEventListener("click", function () {
+    var text = email.textContent.trim();
+    var done = function () { btn.textContent = "Email address copied"; setTimeout(function () { btn.textContent = "Copy email address"; }, 2000); };
+    var fallback = function () {
+      var range = document.createRange(); range.selectNodeContents(email);
+      var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+      btn.textContent = "Selected: press Ctrl+C to copy";
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+  });
+})();
+</script>
+</body>
+</html>
